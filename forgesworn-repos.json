@@ -52,11 +52,13 @@
             "lightning",
             "middleware"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "farrier-kit",
+            "nwc-kit",
+            "qr"
+          ],
           "usedBy": [
-            "toll-booth-announce",
-            "toll-booth-dvm",
-            "toll-booth-mcp"
+            "toll-booth-announce"
           ]
         },
         {
@@ -71,7 +73,9 @@
             "rust"
           ],
           "dependsOn": [],
-          "usedBy": []
+          "usedBy": [
+            "wildbloom-node"
+          ]
         },
         {
           "name": "402-announce",
@@ -85,8 +89,10 @@
           ],
           "dependsOn": [],
           "usedBy": [
+            "402-indexer",
+            "402-mcp",
             "toll-booth-announce",
-            "402-indexer"
+            "wildbloom"
           ]
         },
         {
@@ -100,9 +106,15 @@
             "ai-agents"
           ],
           "dependsOn": [
-            "402-announce"
+            "402-announce",
+            "farrier-kit",
+            "nwc-kit",
+            "qr"
           ],
-          "usedBy": []
+          "usedBy": [],
+          "relatedTo": [
+            "402-announce"
+          ]
         },
         {
           "name": "402-pub",
@@ -114,10 +126,11 @@
             "directory",
             "static-site"
           ],
-          "dependsOn": [
+          "dependsOn": [],
+          "usedBy": [],
+          "relatedTo": [
             "402-indexer"
-          ],
-          "usedBy": []
+          ]
         },
         {
           "name": "toll-booth-announce",
@@ -130,8 +143,8 @@
             "bridge"
           ],
           "dependsOn": [
-            "toll-booth",
-            "402-announce"
+            "402-announce",
+            "toll-booth"
           ],
           "usedBy": []
         },
@@ -145,10 +158,11 @@
             "nostr",
             "dvm"
           ],
-          "dependsOn": [
+          "dependsOn": [],
+          "usedBy": [],
+          "relatedTo": [
             "toll-booth"
-          ],
-          "usedBy": []
+          ]
         },
         {
           "name": "toll-booth-mcp",
@@ -160,10 +174,11 @@
             "mcp",
             "analytics"
           ],
-          "dependsOn": [
+          "dependsOn": [],
+          "usedBy": [],
+          "relatedTo": [
             "toll-booth"
-          ],
-          "usedBy": []
+          ]
         },
         {
           "name": "402-indexer",
@@ -178,8 +193,9 @@
           "dependsOn": [
             "402-announce"
           ],
-          "usedBy": [
-            "402-pub"
+          "usedBy": [],
+          "relatedTo": [
+            "402-announce"
           ]
         },
         {
@@ -234,7 +250,12 @@
           ],
           "dependsOn": [],
           "usedBy": [
-            "notecase"
+            "402-mcp",
+            "bray",
+            "moneyer",
+            "notecase",
+            "toll-booth",
+            "wildbloom"
           ]
         },
         {
@@ -251,7 +272,9 @@
           "dependsOn": [],
           "usedBy": [
             "402-mcp",
-            "notecase"
+            "bray",
+            "notecase",
+            "toll-booth"
           ]
         },
         {
@@ -281,10 +304,10 @@
             "mint",
             "bearer-notes"
           ],
-          "dependsOn": [],
-          "usedBy": [
-            "notecase"
-          ]
+          "dependsOn": [
+            "farrier-kit"
+          ],
+          "usedBy": []
         },
         {
           "name": "notecase",
@@ -300,12 +323,14 @@
           ],
           "dependsOn": [
             "farrier-kit",
-            "nwc-kit",
             "keystore-kit",
-            "shamir-words",
-            "moneyer"
+            "nwc-kit",
+            "shamir-words"
           ],
-          "usedBy": []
+          "usedBy": [],
+          "relatedTo": [
+            "moneyer"
+          ]
         },
         {
           "name": "notelocker",
@@ -339,8 +364,9 @@
           ],
           "dependsOn": [],
           "usedBy": [
-            "rendezvous-kit",
-            "flock-kit"
+            "flock-kit",
+            "kindependence",
+            "rendezvous-kit"
           ]
         },
         {
@@ -356,6 +382,7 @@
             "geohash-kit"
           ],
           "usedBy": [
+            "kindependence",
             "rendezvous-mcp"
           ]
         },
@@ -386,9 +413,12 @@
             "privacy"
           ],
           "dependsOn": [
+            "canary-kit",
             "geohash-kit"
           ],
-          "usedBy": []
+          "usedBy": [
+            "kindependence"
+          ]
         },
         {
           "name": "capacitor-mesh-ble",
@@ -424,8 +454,12 @@
           ],
           "dependsOn": [],
           "usedBy": [
-            "heartwood",
+            "bray",
+            "canary-kit",
+            "covey-kit",
             "nostr-succession",
+            "nsec-tree-cli",
+            "signet",
             "signet-app",
             "signet-lite"
           ]
@@ -443,12 +477,12 @@
             "signing",
             "rust"
           ],
-          "dependsOn": [
+          "dependsOn": [],
+          "usedBy": [],
+          "relatedTo": [
+            "heartwood-esp32",
+            "heartwood-ledger",
             "nsec-tree"
-          ],
-          "usedBy": [
-            "bark",
-            "cambium"
           ]
         },
         {
@@ -465,11 +499,13 @@
             "rust"
           ],
           "dependsOn": [
-            "nsec-tree"
+            "vmls-core"
           ],
           "usedBy": [
-            "sapwood",
-            "heartwood"
+            "heartwood-ledger"
+          ],
+          "relatedTo": [
+            "nsec-tree"
           ]
         },
         {
@@ -486,10 +522,11 @@
             "rust"
           ],
           "dependsOn": [
-            "nsec-tree"
+            "heartwood-esp32"
           ],
-          "usedBy": [
-            "heartwood"
+          "usedBy": [],
+          "relatedTo": [
+            "nsec-tree"
           ]
         },
         {
@@ -505,10 +542,13 @@
             "signer"
           ],
           "dependsOn": [
+            "qr"
+          ],
+          "usedBy": [],
+          "relatedTo": [
             "heartwood",
             "nsec-tree"
-          ],
-          "usedBy": []
+          ]
         },
         {
           "name": "cambium",
@@ -523,10 +563,11 @@
             "android",
             "kotlin"
           ],
-          "dependsOn": [
+          "dependsOn": [],
+          "usedBy": [],
+          "relatedTo": [
             "heartwood"
-          ],
-          "usedBy": []
+          ]
         },
         {
           "name": "sapwood",
@@ -540,10 +581,14 @@
             "svelte"
           ],
           "dependsOn": [
+            "qr",
+            "spoken-token"
+          ],
+          "usedBy": [],
+          "relatedTo": [
             "heartwood-esp32",
             "nsec-tree"
-          ],
-          "usedBy": []
+          ]
         },
         {
           "name": "nsec-tree-cli",
@@ -555,7 +600,8 @@
             "cli"
           ],
           "dependsOn": [
-            "nsec-tree"
+            "nsec-tree",
+            "shamir-words"
           ],
           "usedBy": []
         },
@@ -585,10 +631,14 @@
           ],
           "dependsOn": [],
           "usedBy": [
+            "bray",
             "canary-kit",
             "kenspeckle",
-            "signet-contacts",
-            "signet-app"
+            "kithmoot",
+            "sapwood",
+            "signet",
+            "signet-app",
+            "signet-contacts"
           ]
         },
         {
@@ -602,9 +652,17 @@
             "anti-deepfake"
           ],
           "dependsOn": [
+            "nostr-attestations",
+            "nsec-tree",
+            "shamir-words",
             "spoken-token"
           ],
-          "usedBy": []
+          "usedBy": [
+            "bray",
+            "covey-kit",
+            "flock-kit",
+            "kindependence"
+          ]
         },
         {
           "name": "signet",
@@ -617,16 +675,20 @@
             "zkp"
           ],
           "dependsOn": [
+            "jurisdiction-kit",
             "nostr-attestations",
             "nsec-tree",
-            "range-proof"
+            "qr",
+            "range-proof",
+            "ring-sig",
+            "shamir-words",
+            "spoken-token"
           ],
           "usedBy": [
-            "signet-credentials",
-            "signet-login",
-            "signet-protocol-rs",
-            "signet-verify",
-            "signet-app"
+            "bray",
+            "kinterest",
+            "signet-app",
+            "signet-credentials"
           ]
         },
         {
@@ -641,12 +703,11 @@
             "nostr"
           ],
           "dependsOn": [
-            "signet",
-            "nostr-attestations"
+            "signet"
           ],
-          "usedBy": [
-            "signet-login",
-            "signet-verify"
+          "usedBy": [],
+          "relatedTo": [
+            "nostr-attestations"
           ]
         },
         {
@@ -661,11 +722,17 @@
             "sdk"
           ],
           "dependsOn": [
-            "signet",
-            "signet-credentials",
-            "qr"
+            "qr",
+            "signet-verify"
           ],
-          "usedBy": []
+          "usedBy": [
+            "kindependence",
+            "kinterest",
+            "kithmoot"
+          ],
+          "relatedTo": [
+            "signet"
+          ]
         },
         {
           "name": "signet-protocol-rs",
@@ -678,10 +745,11 @@
             "nostr",
             "rust"
           ],
-          "dependsOn": [
+          "dependsOn": [],
+          "usedBy": [],
+          "relatedTo": [
             "signet"
-          ],
-          "usedBy": []
+          ]
         },
         {
           "name": "signet-verify",
@@ -694,11 +762,13 @@
             "age-verification",
             "sdk"
           ],
-          "dependsOn": [
-            "signet",
-            "signet-credentials"
+          "dependsOn": [],
+          "usedBy": [
+            "signet-login"
           ],
-          "usedBy": []
+          "relatedTo": [
+            "signet"
+          ]
         },
         {
           "name": "dominion",
@@ -710,7 +780,9 @@
             "access-control",
             "encryption"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "shamir-core"
+          ],
           "usedBy": [
             "bray",
             "epoch-seal"
@@ -727,8 +799,14 @@
             "circles",
             "nostr"
           ],
-          "dependsOn": [],
-          "usedBy": []
+          "dependsOn": [
+            "canary-kit",
+            "nsec-tree",
+            "roost-kit"
+          ],
+          "usedBy": [
+            "kindependence"
+          ]
         },
         {
           "name": "roost-kit",
@@ -742,7 +820,10 @@
             "nip-59"
           ],
           "dependsOn": [],
-          "usedBy": []
+          "usedBy": [
+            "covey-kit",
+            "kindependence"
+          ]
         },
         {
           "name": "keystore-kit",
@@ -775,7 +856,9 @@
             "android",
             "rust"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "qr"
+          ],
           "usedBy": []
         },
         {
@@ -789,7 +872,9 @@
             "contacts"
           ],
           "dependsOn": [],
-          "usedBy": []
+          "usedBy": [
+            "kithmoot"
+          ]
         },
         {
           "name": "nostr-succession",
@@ -820,13 +905,14 @@
             "app"
           ],
           "dependsOn": [
-            "signet",
             "kenspeckle",
-            "tessera-kit",
-            "signet-contacts",
             "nsec-tree",
+            "qr",
             "shamir-words",
-            "spoken-token"
+            "signet",
+            "signet-contacts",
+            "spoken-token",
+            "tessera-kit"
           ],
           "usedBy": []
         },
@@ -843,7 +929,8 @@
             "pwa"
           ],
           "dependsOn": [
-            "nsec-tree"
+            "nsec-tree",
+            "qr"
           ],
           "usedBy": []
         },
@@ -862,6 +949,8 @@
             "spoken-token"
           ],
           "usedBy": [
+            "kindependence",
+            "kithmoot",
             "signet-app"
           ]
         },
@@ -877,7 +966,9 @@
             "encryption"
           ],
           "dependsOn": [],
-          "usedBy": []
+          "usedBy": [
+            "kithmoot"
+          ]
         },
         {
           "name": "foregather-kit",
@@ -891,7 +982,10 @@
             "invitations"
           ],
           "dependsOn": [],
-          "usedBy": []
+          "usedBy": [
+            "wildbloom",
+            "wildbloom-node"
+          ]
         },
         {
           "name": "signet-contacts-kotlin",
@@ -930,7 +1024,17 @@
             "family",
             "location"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "canary-kit",
+            "covey-kit",
+            "flock-kit",
+            "geohash-kit",
+            "qr",
+            "rendezvous-kit",
+            "roost-kit",
+            "signet-contacts",
+            "signet-login"
+          ],
           "usedBy": []
         },
         {
@@ -956,7 +1060,11 @@
             "family",
             "ledger"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "qr",
+            "signet",
+            "signet-login"
+          ],
           "usedBy": []
         },
         {
@@ -988,10 +1096,11 @@
             "games"
           ],
           "dependsOn": [
-            "friend-link-kit",
             "fray",
+            "fray-relay-client",
+            "friend-link-kit",
             "signet-contacts-rs",
-            "fray-relay-client"
+            "signet-nip46-client"
           ],
           "usedBy": []
         },
@@ -1025,7 +1134,10 @@
           "dependsOn": [
             "fray-relay-client"
           ],
-          "usedBy": []
+          "usedBy": [
+            "sapflow",
+            "signet-play"
+          ]
         }
       ]
     },
@@ -1044,7 +1156,11 @@
             "publishing",
             "storage"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "402-announce",
+            "farrier-kit",
+            "foregather-kit"
+          ],
           "usedBy": []
         },
         {
@@ -1058,7 +1174,9 @@
             "self-hosted"
           ],
           "dependsOn": [
-            "shelter-kit"
+            "foregather-kit",
+            "shelter-kit",
+            "toll-booth-rs"
           ],
           "usedBy": []
         },
@@ -1073,8 +1191,8 @@
           ],
           "dependsOn": [],
           "usedBy": [
-            "wildbloom-node",
-            "forgesworn-link"
+            "forgesworn-link",
+            "wildbloom-node"
           ]
         },
         {
@@ -1128,7 +1246,9 @@
             "hls",
             "live"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "signet-nip46-client"
+          ],
           "usedBy": [],
           "relatedTo": [
             "relayswarm",
@@ -1148,11 +1268,13 @@
             "wasm"
           ],
           "dependsOn": [],
-          "usedBy": [],
+          "usedBy": [
+            "archipelago-apps"
+          ],
           "relatedTo": [
-            "sapflow",
+            "kithmoot",
             "relayswarm",
-            "kithmoot"
+            "sapflow"
           ]
         },
         {
@@ -1167,10 +1289,16 @@
             "conference",
             "video"
           ],
-          "dependsOn": [],
-          "usedBy": [
-            "kithmoot-android"
-          ]
+          "dependsOn": [
+            "fold-kit",
+            "nostr-contact-card",
+            "nostr-deaddrop",
+            "qr",
+            "signet-contacts",
+            "signet-login",
+            "spoken-token"
+          ],
+          "usedBy": []
         },
         {
           "name": "kithmoot-android",
@@ -1184,10 +1312,12 @@
             "android",
             "kotlin"
           ],
-          "dependsOn": [
+          "dependsOn": [],
+          "usedBy": [],
+          "relatedTo": [
+            "forgesworn-link",
             "kithmoot"
-          ],
-          "usedBy": []
+          ]
         },
         {
           "name": "relayswarm",
@@ -1202,9 +1332,7 @@
             "p2p"
           ],
           "dependsOn": [],
-          "usedBy": [
-            "relayswarm-kit"
-          ]
+          "usedBy": []
         },
         {
           "name": "relayswarm-kit",
@@ -1218,10 +1346,11 @@
             "swift",
             "apple"
           ],
-          "dependsOn": [
+          "dependsOn": [],
+          "usedBy": [],
+          "relatedTo": [
             "relayswarm"
-          ],
-          "usedBy": []
+          ]
         },
         {
           "name": "fray",
@@ -1235,8 +1364,8 @@
           ],
           "dependsOn": [],
           "usedBy": [
-            "signet-play",
-            "fray-relay-client"
+            "fray-relay-client",
+            "signet-play"
           ]
         },
         {
@@ -1254,8 +1383,8 @@
             "fray"
           ],
           "usedBy": [
-            "signet-play",
-            "signet-nip46-client"
+            "signet-nip46-client",
+            "signet-play"
           ]
         },
         {
@@ -1301,10 +1430,17 @@
             "nip-a7"
           ],
           "dependsOn": [
-            "nsec-tree",
+            "canary-kit",
             "dominion",
+            "farrier-kit",
             "nostr-attestations",
+            "nostr-veil",
+            "nsec-tree",
+            "nwc-kit",
+            "range-proof",
             "ring-sig",
+            "shamir-words",
+            "signet",
             "spoken-token"
           ],
           "usedBy": []
@@ -1356,7 +1492,9 @@
           "dependsOn": [
             "ring-sig"
           ],
-          "usedBy": []
+          "usedBy": [
+            "bray"
+          ]
         },
         {
           "name": "nostr-attestations",
@@ -1370,8 +1508,10 @@
           ],
           "dependsOn": [],
           "usedBy": [
-            "signet",
-            "kenspeckle"
+            "bray",
+            "canary-kit",
+            "kenspeckle",
+            "signet"
           ]
         },
         {
@@ -1403,7 +1543,9 @@
             "metadata"
           ],
           "dependsOn": [],
-          "usedBy": []
+          "usedBy": [
+            "kithmoot"
+          ]
         },
         {
           "name": "kenspeckle",
@@ -1417,9 +1559,9 @@
             "contacts"
           ],
           "dependsOn": [
-            "tessera-kit",
             "nostr-attestations",
-            "spoken-token"
+            "spoken-token",
+            "tessera-kit"
           ],
           "usedBy": [
             "signet-app"
@@ -1461,10 +1603,12 @@
           ],
           "dependsOn": [],
           "usedBy": [
-            "nostr-veil",
-            "canary-kit",
+            "bray",
+            "epoch-seal",
+            "forgesworn-demos",
             "nostr-anon-vote",
-            "epoch-seal"
+            "nostr-veil",
+            "signet"
           ]
         },
         {
@@ -1479,8 +1623,9 @@
           ],
           "dependsOn": [],
           "usedBy": [
-            "signet",
-            "canary-kit"
+            "bray",
+            "forgesworn-demos",
+            "signet"
           ]
         },
         {
@@ -1508,6 +1653,7 @@
           ],
           "dependsOn": [],
           "usedBy": [
+            "dominion",
             "shamir-words"
           ]
         },
@@ -1525,9 +1671,12 @@
             "shamir-core"
           ],
           "usedBy": [
-            "nsec-tree-cli",
+            "bray",
             "canary-kit",
+            "forgesworn-demos",
             "notecase",
+            "nsec-tree-cli",
+            "signet",
             "signet-app"
           ]
         },
@@ -1542,9 +1691,9 @@
             "recovery"
           ],
           "dependsOn": [
-            "ring-sig",
             "dominion",
-            "nostr-anon-vote"
+            "nostr-anon-vote",
+            "ring-sig"
           ],
           "usedBy": []
         },
@@ -1559,7 +1708,9 @@
             "vmls"
           ],
           "dependsOn": [],
-          "usedBy": []
+          "usedBy": [
+            "heartwood-esp32"
+          ]
         },
         {
           "name": "blockseed",
@@ -1593,7 +1744,9 @@
             "registries"
           ],
           "dependsOn": [],
-          "usedBy": []
+          "usedBy": [
+            "signet"
+          ]
         }
       ]
     },
@@ -1734,8 +1887,8 @@
           ],
           "dependsOn": [
             "range-proof",
-            "shamir-words",
-            "ring-sig"
+            "ring-sig",
+            "shamir-words"
           ],
           "usedBy": []
         },
@@ -1749,7 +1902,9 @@
             "archipelago",
             "self-hosted"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "spry-turn"
+          ],
           "usedBy": []
         },
         {
@@ -1794,10 +1949,39 @@
           ],
           "dependsOn": [],
           "usedBy": [
-            "signet-login"
+            "402-mcp",
+            "bark",
+            "kindependence",
+            "kinterest",
+            "kintrinsic",
+            "kithmoot",
+            "sapwood",
+            "signet",
+            "signet-app",
+            "signet-lite",
+            "signet-login",
+            "toll-booth"
           ]
         }
       ]
     }
-  ]
+  ],
+  "dependencySource": {
+    "tool": "forgesworn/context scripts/ecosystem_snapshot.py via scripts/sync-dependencies.mjs",
+    "contextRef": "v0.4.1",
+    "contextCommit": "485a4444ffdf64fafe55e6f2d173b7571cc2cf76",
+    "scope": "runtime npm and Cargo dependencies declared in library manifests at each repo's default-branch commit",
+    "capturedAt": "2026-11-28T05:54:17Z",
+    "snapshots": [
+      "59f68e2b8f4cdd39a9c4d9512abf68f06e250ba4245dc7a034444314dfd517d5",
+      "f18efd9705cc0ef924bdb2857e1d1752453669fbe65ea727eb80c763ef7874e3",
+      "0142275c18ec0dc7c1746c33d03fc42cb40a94f50090efd8ab6199b5bcf40416",
+      "8fa0642cdc0a0105f96882f219932460fb75cfd1805746ced596a37379d54ae0",
+      "59432a6eee2b89e6cb51c373b1f4654e99f2902130b884cafe37df859f2af2db",
+      "7825699ec3178c3626ead22b7e62d6b52310c3f869b7cf807fe40415d589b75b",
+      "df6b18ed334a55f7b4bfca23a1856a09aa873ec3616bd227f3a68870412721e1",
+      "4886f73934cd5dc4c77e21d8bf997aae005a21a59ee909be1efe1b6c7613d4b4",
+      "a149d49e5d8192f4725d36fdb1537677704fb0eb2a19a8ba51694f86b0b99bbb"
+    ]
+  }
 }
