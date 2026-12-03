@@ -4,7 +4,7 @@ MIT-licensed libraries and self-hostable tools, mostly TypeScript and Rust. Many
 
 ## How to choose
 
-1. **Start with what the app must not need.** Each entry below says whether it needs a network, real money (Lightning) or an account (a Nostr key or the Signet app). An app that must never handle real money or put users in touch with strangers can use everything in [Needs nothing](#needs-nothing) and [No Nostr, no Lightning](#no-nostr-no-lightning).
+1. **Start with what the app must not need.** Each entry below says whether it needs a network, real money (Lightning) or an account (a Nostr key or the Signet app). An app that must never handle real money can use everything in [Needs nothing](#needs-nothing) and [No Nostr, no Lightning](#no-nostr-no-lightning). If it must also keep strangers out, note that local-network and Bluetooth modes let anyone on the same network or in range ask to join, so the app decides who is let in.
 2. **Then find the job** under [What are you building?](#what-are-you-building)
 3. **Check the status.** "npm", "crates.io" or "PyPI" means a published package. "git" means install from the repository. An entry says so when its repository calls itself experimental, alpha or a draft.
 
@@ -30,7 +30,7 @@ No network, no money, no account. Each runs locally.
 | Realtime multiplayer for up to 8 players on one local network, with no server and no internet (LAN-only mode) | **[fray](https://github.com/forgesworn/fray)** | Rust | git |
 | A public daily random seed nobody can choose, taken from the day's first Bitcoin block. It moves no money; supply block headers yourself or enable the fetch feature | **[blockseed](https://github.com/forgesworn/blockseed)** | Rust | git |
 | Original emoji artwork bundled with the app | **[forgemoji](https://github.com/forgesworn/forgemoji)** | browser, Node | git |
-| Digital ages of consent, data-protection rules and professional registers by country | **[jurisdiction-kit](https://github.com/forgesworn/jurisdiction-kit)** | browser, Node, Deno, Bun, Workers | npm `jurisdiction-kit` |
+| Digital ages of consent, data-protection rules and professional registers for 28 countries | **[jurisdiction-kit](https://github.com/forgesworn/jurisdiction-kit)** | browser, Node, Deno, Bun, Workers | npm `jurisdiction-kit` |
 | Face detection and background removal in camera video. Experimental: no qualified model yet | **[kithmoot-vision](https://github.com/forgesworn/kithmoot-vision)** | browser, WASM, Rust | git |
 
 ## No Nostr, no Lightning
@@ -55,7 +55,7 @@ These need a network or a server you run, but no Nostr, no Lightning and no acco
 - **Scam awareness.** Teach children to ask for a family safe word before trusting a call: [spoken-token](https://github.com/forgesworn/spoken-token). It runs offline and sends nothing anywhere.
 - **Play together in one room.** [fray](https://github.com/forgesworn/fray) in LAN-only mode, for native Rust apps. Players on other networks cannot see the game.
 - **Pair a parent's device with a child's, or hand out worksheets, by QR code:** [qr](https://github.com/forgesworn/qr).
-- **Check the digital age of consent for each country you serve:** [jurisdiction-kit](https://github.com/forgesworn/jurisdiction-kit).
+- **Check the digital age of consent in the 28 countries it covers:** [jurisdiction-kit](https://github.com/forgesworn/jurisdiction-kit).
 - **Show how cryptography works** with in-browser demos of range proofs, ring signatures and splitting a secret into word cards: [forgesworn-demos](https://github.com/forgesworn/forgesworn-demos).
 - **Daily puzzles anyone can check were not rigged:** [blockseed](https://github.com/forgesworn/blockseed).
 - **Reference apps:** [kinterest](https://github.com/forgesworn/kinterest), a family pocket-money ledger in which no real money moves, and [kintrinsic](https://github.com/forgesworn/kintrinsic), screen-time limits a family sets for itself (alpha). Both use Nostr relays.
@@ -64,7 +64,7 @@ The payment libraries, public Nostr messaging and location sharing do not fit an
 
 ### Games
 
-- **Multiplayer without running a game server:** [fray](https://github.com/forgesworn/fray). LAN-only mode needs no internet. Online play finds hosts through Nostr relays and connects players directly over QUIC. Up to 8 seats by default. Two games use its transport today.
+- **Multiplayer without running a game server:** [fray](https://github.com/forgesworn/fray). LAN-only mode needs no internet. Online play finds hosts through Nostr relays and connects players directly over QUIC. Up to 8 seats by default. Its transport was extracted from two games that use it.
 - **Invite links between players:** [friend-link-kit](https://github.com/forgesworn/friend-link-kit). Pure Rust with no networking; your app delivers the hello.
 - **Player sign-in, a played-with list and invites:** [signet-play](https://github.com/forgesworn/signet-play). Players use the Signet app.
 - **A shared daily seed for daily challenges:** [blockseed](https://github.com/forgesworn/blockseed).
@@ -108,7 +108,7 @@ The payment libraries, public Nostr messaging and location sharing do not fit an
 
 ### Live video and real-time
 
-[sapflow](https://github.com/forgesworn/sapflow) for streaming, [spry-turn](https://github.com/forgesworn/spry-turn) for TURN, [relayswarm](https://github.com/forgesworn/relayswarm) and [relayswarm-kit](https://github.com/forgesworn/relayswarm-kit) for viewers sharing segments (experimental), [kithmoot](https://github.com/forgesworn/kithmoot) for encrypted rooms with calls, and [forgesworn-node](https://github.com/forgesworn/forgesworn-node) to host its services yourself.
+[sapflow](https://github.com/forgesworn/sapflow) for streaming, [spry-turn](https://github.com/forgesworn/spry-turn) for TURN, [relayswarm](https://github.com/forgesworn/relayswarm) and [relayswarm-kit](https://github.com/forgesworn/relayswarm-kit) for viewers sharing segments (experimental), [kithmoot](https://github.com/forgesworn/kithmoot) for multi-device conference rooms over Nostr, and [forgesworn-node](https://github.com/forgesworn/forgesworn-node) for operator-owned services behind standalone KithMoot rooms.
 
 ### Storage and publishing
 
@@ -116,7 +116,7 @@ The payment libraries, public Nostr messaging and location sharing do not fit an
 
 ### Private groups and messaging over Nostr
 
-[fold-kit](https://github.com/forgesworn/fold-kit), [covey-kit](https://github.com/forgesworn/covey-kit), [roost-kit](https://github.com/forgesworn/roost-kit), [dominion](https://github.com/forgesworn/dominion), [epoch-seal](https://github.com/forgesworn/epoch-seal), [nostr-deaddrop](https://github.com/forgesworn/nostr-deaddrop), [nostr-contact-card](https://github.com/forgesworn/nostr-contact-card), [vmls-core](https://github.com/forgesworn/vmls-core) and [mesh-nostr-kit](https://github.com/forgesworn/mesh-nostr-kit). Anonymous votes and trust: [nostr-anon-vote](https://github.com/forgesworn/nostr-anon-vote), [nostr-veil](https://github.com/forgesworn/nostr-veil). Credentials and verification: [nostr-attestations](https://github.com/forgesworn/nostr-attestations), [signet](https://github.com/forgesworn/signet), [signet-credentials](https://github.com/forgesworn/signet-credentials), [signet-contacts](https://github.com/forgesworn/signet-contacts). Relay software: [wok](https://github.com/forgesworn/wok), [fray-relay-client](https://github.com/forgesworn/fray-relay-client).
+[fold-kit](https://github.com/forgesworn/fold-kit), [covey-kit](https://github.com/forgesworn/covey-kit), [roost-kit](https://github.com/forgesworn/roost-kit), [dominion](https://github.com/forgesworn/dominion), [epoch-seal](https://github.com/forgesworn/epoch-seal), [nostr-deaddrop](https://github.com/forgesworn/nostr-deaddrop), [nostr-contact-card](https://github.com/forgesworn/nostr-contact-card), [vmls-core](https://github.com/forgesworn/vmls-core) and [mesh-nostr-kit](https://github.com/forgesworn/mesh-nostr-kit). Anonymous votes and trust: [nostr-anon-vote](https://github.com/forgesworn/nostr-anon-vote), [nostr-veil](https://github.com/forgesworn/nostr-veil). Credentials and verification: [nostr-attestations](https://github.com/forgesworn/nostr-attestations), [signet](https://github.com/forgesworn/signet) with its Rust types in [signet-protocol-rs](https://github.com/forgesworn/signet-protocol-rs), [signet-credentials](https://github.com/forgesworn/signet-credentials), and [signet-contacts](https://github.com/forgesworn/signet-contacts) with ports in [Kotlin](https://github.com/forgesworn/signet-contacts-kotlin) and [Rust](https://github.com/forgesworn/signet-contacts-rs) held to [shared test vectors](https://github.com/forgesworn/signet-contacts-conformance). Relay software: [wok](https://github.com/forgesworn/wok), [fray-relay-client](https://github.com/forgesworn/fray-relay-client).
 
 ### Releases and supply chain
 
@@ -126,7 +126,9 @@ The payment libraries, public Nostr messaging and location sharing do not fit an
 
 Card or bank payments, PDF or document generation, email, password or OAuth sign-in, and UI component libraries.
 
-## Full catalogue
+## By area
+
+The tables below give more detail on many of the repositories. The [machine-readable catalogue](https://github.com/forgesworn/.github/blob/main/forgesworn-repos.json) lists them by category.
 
 <img src="https://raw.githubusercontent.com/forgesworn/.github/main/docs/forgesworn-architecture.svg" alt="ForgeSworn ecosystem diagram" width="100%"/>
 
