@@ -1210,7 +1210,9 @@
           "dependsOn": [
             "shelter-kit"
           ],
-          "usedBy": []
+          "usedBy": [
+            "forgesworn-node"
+          ]
         },
         {
           "name": "wok",
@@ -1331,7 +1333,9 @@
             "nostr",
             "docker"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "forgesworn-link"
+          ],
           "usedBy": [],
           "relatedTo": [
             "kithmoot",
@@ -1991,17 +1995,17 @@
     "contextRef": "v0.4.1",
     "contextCommit": "485a4444ffdf64fafe55e6f2d173b7571cc2cf76",
     "scope": "runtime npm and Cargo dependencies declared in library manifests at each repo's default-branch commit",
-    "capturedAt": "2026-11-28T05:54:17Z",
+    "capturedAt": "2026-12-03T10:39:53Z",
     "snapshots": [
-      "59f68e2b8f4cdd39a9c4d9512abf68f06e250ba4245dc7a034444314dfd517d5",
-      "f18efd9705cc0ef924bdb2857e1d1752453669fbe65ea727eb80c763ef7874e3",
-      "0142275c18ec0dc7c1746c33d03fc42cb40a94f50090efd8ab6199b5bcf40416",
-      "8fa0642cdc0a0105f96882f219932460fb75cfd1805746ced596a37379d54ae0",
-      "59432a6eee2b89e6cb51c373b1f4654e99f2902130b884cafe37df859f2af2db",
-      "7825699ec3178c3626ead22b7e62d6b52310c3f869b7cf807fe40415d589b75b",
-      "df6b18ed334a55f7b4bfca23a1856a09aa873ec3616bd227f3a68870412721e1",
-      "4886f73934cd5dc4c77e21d8bf997aae005a21a59ee909be1efe1b6c7613d4b4",
-      "a149d49e5d8192f4725d36fdb1537677704fb0eb2a19a8ba51694f86b0b99bbb"
+      "15231f01aabe9f4775fd54d80e3a82dab6dd21ce653866ad2b9c1f087241f1d8",
+      "7c887a4d73ce860323652a13041aa29112a15e958d8ea9b78ace07a7fe25a7c4",
+      "2624d55197f1da60a25f5732268039777f8fe691d818f7141d37ac1d5701b8c9",
+      "8e6c8f97c615e46d5e28a60e6a782647f54f1a62ff81789dcfed14dc1123cdd0",
+      "0380f671f64ac75a2e9804d2ec68be1839a8703f57a567337f587a7fc967ca69",
+      "b4f6ddeebfb10b3c612849fbc13476f30353fef2ead66ccd2401443c64cee502",
+      "91d5922c15981dd2397c3ed51dad6d9ab95970f2e8c56df431186fe69b52f8a8",
+      "04c8512d1432d78370995c5ad0bcf57058378a5e7387b91a034665b22b9dbbcb",
+      "b1113d9091c6ac47c8256a45391ed1a1cb65378d598a6cbb5bbdf118ac581aba"
     ]
   }
 }
