@@ -1,7 +1,7 @@
 {
   "generated": "2026-11-10T14:50:42Z",
   "totalPublicRepos": 116,
-  "catalogedProjectRepos": 105,
+  "catalogedProjectRepos": 106,
   "excludedPublicRepos": [
     {
       "name": ".github",
@@ -1317,6 +1317,26 @@
           "relatedTo": [
             "forgesworn-link",
             "kithmoot"
+          ]
+        },
+        {
+          "name": "forgesworn-node",
+          "github": "https://github.com/forgesworn/forgesworn-node",
+          "npm": null,
+          "description": "Self-hosted node for standalone KithMoot rooms: an operator-owned Spry pairing and STUN/TURN service, a private Wok Nostr relay and a Wildbloom encrypted-blob store, run with Docker Compose on Linux. No ForgeSworn account or telemetry. A deployment candidate, not a production-qualified release.",
+          "tags": [
+            "self-hosted",
+            "kithmoot",
+            "turn",
+            "nostr",
+            "docker"
+          ],
+          "dependsOn": [],
+          "usedBy": [],
+          "relatedTo": [
+            "kithmoot",
+            "wildbloom-node",
+            "wok"
           ]
         },
         {
