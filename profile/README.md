@@ -1,65 +1,138 @@
 # ForgeSworn
 
-Open-source building blocks for sovereign commerce, identity, and trust.
+MIT-licensed libraries and self-hostable tools, mostly TypeScript and Rust. Many need no network, no money and no account: QR codes, words people say aloud to prove who they are, privacy proofs, secret sharing, geohashes, live streaming, local multiplayer and release tooling. The rest build sign-in, private groups, payments and AI-agent tools on Nostr and Lightning.
 
-[Choose a ForgeSworn library by task and runtime](https://forgesworn.dev/llms.txt).
+## How to choose
 
-- Machine-payable APIs and Lightning payment gating
-- Lightning bearer notes: an LNURLcash mint and a crash-safe wallet
-- Deterministic Nostr identities and encrypted access control
-- Family wardship on the family's own keys, enforced on-device
-- Encrypted, content-addressed storage that outlives its host
-- Live-media origins, peer-assisted HLS, video rooms and optional relay transport
-- Privacy-preserving trust and anonymous reputation
-- Spoken verification, anti-deepfake, and coercion resistance
-- Fair meeting points and spatial coordination
-- Coercion-resistant location sharing and phone-to-phone offline mesh
-- AI agent tooling for sovereign Nostr interaction
-- Cryptographic primitives: ring signatures, range proofs, Shamir secret sharing
-- Nostr protocol extensions and conformance testing
-- Build infrastructure: reproducible, hardened npm publishing
+1. **Start with what the app must not need.** Each entry below says whether it needs a network, real money (Lightning) or an account (a Nostr key or the Signet app). An app that must never handle real money can use everything in [Needs nothing](#needs-nothing) and [No Nostr, no Lightning](#no-nostr-no-lightning). If it must also keep strangers out, note that local-network and Bluetooth modes let anyone on the same network or in range ask to join, so the app decides who is let in.
+2. **Then find the job** under [What are you building?](#what-are-you-building)
+3. **Check the status.** "npm", "crates.io" or "PyPI" means a published package. "git" means install from the repository. An entry says so when its repository calls itself experimental, alpha or a draft.
 
-Built on Nostr, Lightning, and zero-trust cryptography. Every repo works standalone or as a composable part of the ecosystem.
+A machine-readable catalogue with categories and dependencies: [forgesworn-repos.json](https://github.com/forgesworn/.github/blob/main/forgesworn-repos.json). Each repository has an `llms.txt` with install and usage details.
 
-<img src="../docs/forgesworn-architecture.svg" alt="ForgeSworn Ecosystem - hexagonal architecture diagram showing crypto core, identity, agents, L402 payments, trust, compliance, and spatial categories" width="100%"/>
+## Needs nothing
 
-**Visual guides:** [Ecosystem overview](../docs/ecosystem-overview.md) | [L402 pipeline](../docs/l402-pipeline.md) | [Identity stack](../docs/identity-stack.md)
+No network, no money, no account. Each runs locally.
 
-## Start Here
+| Job | Library | Runs in | Install |
+|:----|:--------|:--------|:--------|
+| Generate QR codes, and read them from a camera frame or an image | **[qr](https://github.com/forgesworn/qr)** | TypeScript, WASM, Rust, Kotlin | npm `@forgesworn/qr`, crates.io `forgesworn-qr`, Maven `io.github.forgesworn:qr` |
+| Rotating words two people say aloud to prove who they are, derived from a shared secret | **[spoken-token](https://github.com/forgesworn/spoken-token)** | browser, Node | npm `spoken-token` |
+| The same with a silent duress word. Group sync over Nostr is a separate, optional module | **[canary-kit](https://github.com/forgesworn/canary-kit)** | browser, Node, Deno, Bun, Workers | npm `canary-kit` |
+| Encode and decode geohashes, find neighbours and distances, cover a polygon | **[geohash-kit](https://github.com/forgesworn/geohash-kit)** | browser, Node, Deno, Bun, Workers | npm `geohash-kit` |
+| Split a secret into threshold shares, as bytes or as words to write down | **[shamir-core](https://github.com/forgesworn/shamir-core)**, **[shamir-words](https://github.com/forgesworn/shamir-words)** | browser, Node | npm `@forgesworn/shamir-core`, `@forgesworn/shamir-words` |
+| Keep a secret in the browser behind a PIN or a biometric | **[keystore-kit](https://github.com/forgesworn/keystore-kit)** | browser, Node | npm `keystore-kit` |
+| Prove a number lies in a range without revealing it | **[range-proof](https://github.com/forgesworn/range-proof)** | browser, Node | npm `@forgesworn/range-proof` |
+| Find out whether two people hold the same secret, learning only yes or no | **[private-equality](https://github.com/forgesworn/private-equality)** | browser, Node | npm `@forgesworn/private-equality` |
+| Prove someone belongs to a group without saying who | **[ring-sig](https://github.com/forgesworn/ring-sig)** | browser, Node | npm `@forgesworn/ring-sig` |
+| Check locally whether a key is on a signed member list | **[tessera-kit](https://github.com/forgesworn/tessera-kit)** | browser, Node | npm `@forgesworn/tessera-kit` |
+| Encrypted messages between nearby phones over Bluetooth, with no internet | **[mesh-kit](https://github.com/forgesworn/mesh-kit)**, **[capacitor-mesh-ble](https://github.com/forgesworn/capacitor-mesh-ble)** | browser, Node; Capacitor on Android and iOS | git |
+| Realtime multiplayer for up to 8 players on one local network, with no server and no internet (LAN-only mode) | **[fray](https://github.com/forgesworn/fray)** | Rust | git |
+| A public daily random seed nobody can choose, taken from the day's first Bitcoin block. It moves no money; supply block headers yourself or enable the fetch feature | **[blockseed](https://github.com/forgesworn/blockseed)** | Rust | git |
+| Original emoji artwork bundled with the app | **[forgemoji](https://github.com/forgesworn/forgemoji)** | browser, Node | git |
+| Digital ages of consent, data-protection rules and professional registers for 28 countries | **[jurisdiction-kit](https://github.com/forgesworn/jurisdiction-kit)** | browser, Node, Deno, Bun, Workers | npm `jurisdiction-kit` |
+| Face detection and background removal in camera video. Experimental: no qualified model yet | **[kithmoot-vision](https://github.com/forgesworn/kithmoot-vision)** | browser, WASM, Rust | git |
 
-- **[toll-booth](https://github.com/forgesworn/toll-booth)**: Gate any HTTP API behind Lightning payments.
-  Add **[toll-booth-announce](https://github.com/forgesworn/toll-booth-announce)**, **[402-announce](https://github.com/forgesworn/402-announce)**, **[402-indexer](https://github.com/forgesworn/402-indexer)**, and **[402-pub](https://github.com/forgesworn/402-pub)** for discovery. Add **[toll-booth-mcp](https://github.com/forgesworn/toll-booth-mcp)** for analytics and **[toll-booth-dvm](https://github.com/forgesworn/toll-booth-dvm)** for NIP-90 exposure. Use **[toll-booth-rs](https://github.com/forgesworn/toll-booth-rs)** for Rust.
-- **[402-mcp](https://github.com/forgesworn/402-mcp)**: Let AI agents discover, pay for, and consume paid APIs.
-  Pair with **[toll-booth](https://github.com/forgesworn/toll-booth)** and **[402-pub](https://github.com/forgesworn/402-pub)**.
-- **[bray](https://github.com/forgesworn/bray)**: Give AI agents a sovereign Nostr identity.
-  261 tools across 29 groups covering identity, social, payments, dispatch, trust, moderation, privacy, spells, and encrypted access. Built on **[nsec-tree](https://github.com/forgesworn/nsec-tree)** for identity derivation and **[dominion](https://github.com/forgesworn/dominion)** for encrypted access.
-- **[nostr-veil](https://github.com/forgesworn/nostr-veil)**: Privacy-preserving Web of Trust.
-  Anonymous trust assertions using LSAG ring signatures over NIP-85. Built on **[ring-sig](https://github.com/forgesworn/ring-sig)**.
-- **[rendezvous-kit](https://github.com/forgesworn/rendezvous-kit)**: Build fair meeting-point or spatial apps.
-  Add **[geohash-kit](https://github.com/forgesworn/geohash-kit)** and **[rendezvous-mcp](https://github.com/forgesworn/rendezvous-mcp)**.
-- **[flock](https://github.com/forgesworn/flock)**: A coercion-resistant friend-finder that walks you the last half-mile to a moving friend by ear, with location end-to-end encrypted over Nostr, and a decoy unlock if the phone is taken.
-  Built on **[flock-kit](https://github.com/forgesworn/flock-kit)**, **[covey-kit](https://github.com/forgesworn/covey-kit)**, **[roost-kit](https://github.com/forgesworn/roost-kit)**, **[keystore-kit](https://github.com/forgesworn/keystore-kit)**, and an offline **[mesh-kit](https://github.com/forgesworn/mesh-kit)** / **[capacitor-mesh-ble](https://github.com/forgesworn/capacitor-mesh-ble)** stack.
-- **[spoken-token](https://github.com/forgesworn/spoken-token)**: Add human-speakable rotating verification codes.
-  Pair with **[canary-kit](https://github.com/forgesworn/canary-kit)**.
-- **[nsec-tree](https://github.com/forgesworn/nsec-tree)**: Derive deterministic, unlinkable Nostr sub-identities from one master secret.
-  Use it when one seed needs separate identities for roles, apps, bots, or privacy boundaries. Add **[nsec-tree-cli](https://github.com/forgesworn/nsec-tree-cli)** for an offline-first CLI. Used by **[bray](https://github.com/forgesworn/bray)**, **[heartwood](https://github.com/forgesworn/heartwood)**, and **[signet](https://github.com/forgesworn/signet)**.
-- **[heartwood](https://github.com/forgesworn/heartwood)**: Keyless NIP-46 bridge for hardware Nostr signers.
-  Connects Nostr relays to a USB-tethered **[heartwood-esp32](https://github.com/forgesworn/heartwood-esp32)** token or **[heartwood-ledger](https://github.com/forgesworn/heartwood-ledger)** app. The bridge holds no seed, no PIN, no plaintext; every operation happens on the device. Per-client kind permissions enforced on-device, unlimited unlinkable personas from one mnemonic via **[nsec-tree](https://github.com/forgesworn/nsec-tree)**. `Rust`
-- **[bark](https://github.com/forgesworn/bark)**: NIP-07 Nostr signer backed by NIP-46 remote signing.
-  Self-sovereign keys, derived personas with **[heartwood](https://github.com/forgesworn/heartwood)**.
-- **[canary-kit](https://github.com/forgesworn/canary-kit)**: Build spoken verification, duress detection, or privacy-preserving identity flows.
-  Add **[ring-sig](https://github.com/forgesworn/ring-sig)**, **[range-proof](https://github.com/forgesworn/range-proof)**, and **[shamir-words](https://github.com/forgesworn/shamir-words)**.
-- **[signet](https://github.com/forgesworn/signet)**: Decentralised identity verification for Nostr.
-  4 verification tiers, ZKP age proofs, Signet Score (0-200). Built on **[nostr-attestations](https://github.com/forgesworn/nostr-attestations)** and **[range-proof](https://github.com/forgesworn/range-proof)**. Drop it into a website with **[signet-verify](https://github.com/forgesworn/signet-verify)** (one script tag, one function call).
-- **[dominion](https://github.com/forgesworn/dominion)**: Encrypted access control with epoch-based key rotation.
-  Tiered audiences, HKDF content keys, Shamir secret sharing. Used by **[bray](https://github.com/forgesworn/bray)**.
-- **[nostr-attestations](https://github.com/forgesworn/nostr-attestations)**: One Nostr event kind for all attestations (NIP-VA, kind 31000).
-  Credentials, endorsements, vouches, provenance, licensing, and trust.
-- **[jurisdiction-kit](https://github.com/forgesworn/jurisdiction-kit)**: Work with jurisdiction and professional-registry data.
-  Pair with **[canary-kit](https://github.com/forgesworn/canary-kit)** or **[signet](https://github.com/forgesworn/signet)** for identity-sensitive flows.
-- **[nip-drafts](https://github.com/forgesworn/nip-drafts)**: 37 Nostr protocol extensions covering service coordination, trust, payments, disputes, key hierarchy, resource curation, and encrypted access. Classified as upstream, ecosystem, or incubating.
-- **[anvil](https://github.com/forgesworn/anvil)**: Ship JS/TS libraries with reproducible, hardened npm releases.
-  Multi-runner byte-identical build attestation, OIDC trusted publishing, SLSA provenance, secret scanning, exports-map checks. Pure bash, auditable in under thirty minutes. Used by 24+ repos in this org.
+## No Nostr, no Lightning
+
+These need a network or a server you run, but no Nostr, no Lightning and no account with anyone.
+
+| Job | Library | Runs in | Install |
+|:----|:--------|:--------|:--------|
+| Self-hosted live streaming: SRT or RTMP in, low-latency HLS out, with recording. Not yet used in a production show | **[sapflow](https://github.com/forgesworn/sapflow)** | Rust server; Swift, Kotlin and WASM clients | crates.io `sapflow` (pre-release) |
+| Your own STUN/TURN server, or an embeddable relay for WebRTC | **[spry-turn](https://github.com/forgesworn/spry-turn)** | Rust, WASM | git |
+| Fair meeting places for several people by travel time. Needs a routing engine you host or a hosted routing API | **[rendezvous-kit](https://github.com/forgesworn/rendezvous-kit)** | browser, Node | npm `rendezvous-kit` |
+| Connect paired devices across NATs with authenticated QUIC, through a relay you run | **[forgesworn-link](https://github.com/forgesworn/forgesworn-link)** | Rust, WASM | git |
+| Hand over an invitation by link or QR, then confirm it with spoken words. A resolver you host is optional | **[foregather-kit](https://github.com/forgesworn/foregather-kit)** | Rust, WASM, Swift, Kotlin | crates.io, npm `@forgesworn/foregather-kit` |
+| Hardened, reproducible npm releases from GitHub Actions | **[anvil](https://github.com/forgesworn/anvil)** | GitHub Actions | `uses: forgesworn/anvil/.github/workflows/release.yml@v0` |
+| Local code graphs and bounded source excerpts for coding agents, over MCP | **[context](https://github.com/forgesworn/context)** | Node | npm `@forgesworn/context-tools` |
+| See where Claude Code and Codex spend goes, ranked by what you could change | **[quench](https://github.com/forgesworn/quench)** | Claude Code plugin | plugin marketplace |
+
+## What are you building?
+
+### Education and children's apps
+
+- **Scam awareness.** Teach children to ask for a family safe word before trusting a call: [spoken-token](https://github.com/forgesworn/spoken-token). It runs offline and sends nothing anywhere.
+- **Play together in one room.** [fray](https://github.com/forgesworn/fray) in LAN-only mode, for native Rust apps. Players on other networks cannot see the game.
+- **Pair a parent's device with a child's, or hand out worksheets, by QR code:** [qr](https://github.com/forgesworn/qr).
+- **Check the digital age of consent in the 28 countries it covers:** [jurisdiction-kit](https://github.com/forgesworn/jurisdiction-kit).
+- **Show how cryptography works** with in-browser demos of range proofs, ring signatures and splitting a secret into word cards: [forgesworn-demos](https://github.com/forgesworn/forgesworn-demos).
+- **Daily puzzles anyone can check were not rigged:** [blockseed](https://github.com/forgesworn/blockseed).
+- **Reference apps:** [kinterest](https://github.com/forgesworn/kinterest), a family pocket-money ledger in which no real money moves, and [kintrinsic](https://github.com/forgesworn/kintrinsic), screen-time limits a family sets for itself (alpha). Both use Nostr relays.
+
+The payment libraries, public Nostr messaging and location sharing do not fit an app that must never handle real money or contact strangers.
+
+### Games
+
+- **Multiplayer without running a game server:** [fray](https://github.com/forgesworn/fray). LAN-only mode needs no internet; players on the same network see the game through a local broadcast. Online play finds hosts through Nostr relays and connects players directly over QUIC. Up to 8 seats by default. Its transport was extracted from two games that use it.
+- **Invite links between players:** [friend-link-kit](https://github.com/forgesworn/friend-link-kit). Pure Rust with no networking; your app delivers the hello.
+- **Player sign-in, a played-with list and invites:** [signet-play](https://github.com/forgesworn/signet-play). Players use the Signet app.
+- **A shared daily seed for daily challenges:** [blockseed](https://github.com/forgesworn/blockseed).
+- **Describe a game and a portable on-screen controller:** [nostr-game-controller](https://github.com/forgesworn/nostr-game-controller) (draft).
+- **Join by scanning a code:** [qr](https://github.com/forgesworn/qr). **A relay path for players behind strict NATs:** [spry-turn](https://github.com/forgesworn/spry-turn).
+
+### Family safety
+
+- **Safe words that survive voice cloning, with a duress signal:** [spoken-token](https://github.com/forgesworn/spoken-token), [canary-kit](https://github.com/forgesworn/canary-kit).
+- **Location shared only with people you trust, end-to-end encrypted:** [flock](https://github.com/forgesworn/flock) and [flock-kit](https://github.com/forgesworn/flock-kit); [kindependence](https://github.com/forgesworn/kindependence) for parents and children with consent. All use Nostr relays.
+- **Private family circles:** [covey-kit](https://github.com/forgesworn/covey-kit). **Verified relationships:** [kenspeckle](https://github.com/forgesworn/kenspeckle).
+- **Screen-time limits enforced on the child's device:** [kintrinsic](https://github.com/forgesworn/kintrinsic) (alpha).
+
+### Stopping impersonation and fraud
+
+- **Confirm a caller, courier or driver by a word they say aloud:** [spoken-token](https://github.com/forgesworn/spoken-token); add a duress word with [canary-kit](https://github.com/forgesworn/canary-kit).
+- **Compare a secret without revealing it:** [private-equality](https://github.com/forgesworn/private-equality).
+- **Prove a figure clears a threshold without disclosing it:** [range-proof](https://github.com/forgesworn/range-proof). Someone you trust still has to vouch for the figure.
+- **Age-gate a site without storing a date of birth:** [signet-verify](https://github.com/forgesworn/signet-verify). Visitors prove their age with the Signet app.
+
+### Sign-in and identity
+
+- **Sign-in without passwords for people who have a Nostr key or the Signet app:** [signet-login](https://github.com/forgesworn/signet-login). It does not replace email or passkey sign-in for the general public.
+- **Many unlinkable identities from one secret:** [nsec-tree](https://github.com/forgesworn/nsec-tree), with [nsec-tree-cli](https://github.com/forgesworn/nsec-tree-cli) and [nsec-tree-py](https://github.com/forgesworn/nsec-tree-py).
+- **Keys on hardware, never on the computer:** [heartwood](https://github.com/forgesworn/heartwood) with [heartwood-esp32](https://github.com/forgesworn/heartwood-esp32) or [heartwood-ledger](https://github.com/forgesworn/heartwood-ledger), managed in [sapwood](https://github.com/forgesworn/sapwood), used from the browser through [bark](https://github.com/forgesworn/bark) and from Android through [cambium](https://github.com/forgesworn/cambium).
+- **Remote signing from a Rust app:** [signet-nip46-client](https://github.com/forgesworn/signet-nip46-client). **Announce a move to a new key that clients can verify:** [nostr-succession](https://github.com/forgesworn/nostr-succession).
+
+### AI agents and coding tools
+
+- **Let an agent find and pay for APIs within a budget:** [402-mcp](https://github.com/forgesworn/402-mcp) (Lightning).
+- **Give an agent a Nostr identity and tools:** [bray](https://github.com/forgesworn/bray).
+- **Fair meeting points from an assistant:** [rendezvous-mcp](https://github.com/forgesworn/rendezvous-mcp). **Query a paid API's revenue:** [toll-booth-mcp](https://github.com/forgesworn/toll-booth-mcp) (read-only).
+- **Code graphs for coding agents:** [context](https://github.com/forgesworn/context). **AI spend:** [quench](https://github.com/forgesworn/quench).
+
+### Paid APIs and Lightning
+
+- **Charge per request with no accounts or API keys:** [toll-booth](https://github.com/forgesworn/toll-booth) (TypeScript) or [toll-booth-rs](https://github.com/forgesworn/toll-booth-rs) (Rust). Needs a payment backend such as a Lightning node.
+- **Be found by paying clients:** [402-announce](https://github.com/forgesworn/402-announce), [toll-booth-announce](https://github.com/forgesworn/toll-booth-announce), [402-indexer](https://github.com/forgesworn/402-indexer), [402-pub](https://github.com/forgesworn/402-pub), [toll-booth-dvm](https://github.com/forgesworn/toll-booth-dvm).
+- **Decode Lightning invoices and check payment proofs without a node or wallet:** [farrier-kit](https://github.com/forgesworn/farrier-kit). **Talk to a user's existing wallet:** [nwc-kit](https://github.com/forgesworn/nwc-kit); run one over LND with [nwc-lnd-bridge](https://github.com/forgesworn/nwc-lnd-bridge).
+- **Bearer notes:** [moneyer](https://github.com/forgesworn/moneyer) (mint), [notecase](https://github.com/forgesworn/notecase) (wallet), [notelocker](https://github.com/forgesworn/notelocker) (hardware lockers).
+
+### Live video and real-time
+
+[sapflow](https://github.com/forgesworn/sapflow) for streaming, [spry-turn](https://github.com/forgesworn/spry-turn) for TURN, [relayswarm](https://github.com/forgesworn/relayswarm) and [relayswarm-kit](https://github.com/forgesworn/relayswarm-kit) for viewers sharing segments (experimental), [kithmoot](https://github.com/forgesworn/kithmoot) for multi-device conference rooms over Nostr, and [forgesworn-node](https://github.com/forgesworn/forgesworn-node) for operator-owned services behind standalone KithMoot rooms.
+
+### Storage and publishing
+
+[wildbloom](https://github.com/forgesworn/wildbloom) publishes a file through a storage server you choose; [wildbloom-node](https://github.com/forgesworn/wildbloom-node) is that server; [shelter-kit](https://github.com/forgesworn/shelter-kit) is the Rust core for building one. [gopherkind](https://github.com/forgesworn/gopherkind) serves signed documents to Gopher and Gemini readers.
+
+### Private groups and messaging over Nostr
+
+[fold-kit](https://github.com/forgesworn/fold-kit), [covey-kit](https://github.com/forgesworn/covey-kit), [roost-kit](https://github.com/forgesworn/roost-kit), [dominion](https://github.com/forgesworn/dominion), [epoch-seal](https://github.com/forgesworn/epoch-seal), [nostr-deaddrop](https://github.com/forgesworn/nostr-deaddrop), [nostr-contact-card](https://github.com/forgesworn/nostr-contact-card), [vmls-core](https://github.com/forgesworn/vmls-core) and [mesh-nostr-kit](https://github.com/forgesworn/mesh-nostr-kit). Anonymous votes and trust: [nostr-anon-vote](https://github.com/forgesworn/nostr-anon-vote), [nostr-veil](https://github.com/forgesworn/nostr-veil). Credentials and verification: [nostr-attestations](https://github.com/forgesworn/nostr-attestations), [signet](https://github.com/forgesworn/signet) with its Rust types in [signet-protocol-rs](https://github.com/forgesworn/signet-protocol-rs), [signet-credentials](https://github.com/forgesworn/signet-credentials), and [signet-contacts](https://github.com/forgesworn/signet-contacts) with ports in [Kotlin](https://github.com/forgesworn/signet-contacts-kotlin) and [Rust](https://github.com/forgesworn/signet-contacts-rs) held to [shared test vectors](https://github.com/forgesworn/signet-contacts-conformance). Relay software: [wok](https://github.com/forgesworn/wok), [fray-relay-client](https://github.com/forgesworn/fray-relay-client).
+
+### Releases and supply chain
+
+[anvil](https://github.com/forgesworn/anvil) for npm releases; [nostr-release-kit](https://github.com/forgesworn/nostr-release-kit) for sideloaded Android apps that update themselves.
+
+## Not here
+
+Card or bank payments, PDF or document generation, email, password or OAuth sign-in, and UI component libraries.
+
+## By area
+
+The tables below give more detail on many of the repositories. The [machine-readable catalogue](https://github.com/forgesworn/.github/blob/main/forgesworn-repos.json) lists them by category.
+
+<img src="https://raw.githubusercontent.com/forgesworn/.github/main/docs/forgesworn-architecture.svg" alt="ForgeSworn ecosystem diagram" width="100%"/>
+
+**Visual guides:** [Ecosystem overview](https://github.com/forgesworn/.github/blob/main/docs/ecosystem-overview.md) | [L402 pipeline](https://github.com/forgesworn/.github/blob/main/docs/l402-pipeline.md) | [Identity stack](https://github.com/forgesworn/.github/blob/main/docs/identity-stack.md)
 
 ## Common Flows
 
@@ -254,7 +327,7 @@ Nostr protocol extensions and conformance testing.
 
 | Repository | What it does |
 |:-----------|:-------------|
-| **[nip-drafts](https://github.com/forgesworn/nip-drafts)** | 37 Nostr protocol extensions: service coordination, trust, payments, disputes, key hierarchy, resource curation, paid APIs, and encrypted access. Classified as upstream, ecosystem, or incubating. Each NIP is independent. |
+| **[nip-drafts](https://github.com/forgesworn/nip-drafts)** | Nostr protocol extension drafts: service coordination, trust, payments, disputes, key hierarchy, resource curation, paid APIs, and encrypted access. Classified as upstream, ecosystem, or incubating. Each NIP is independent. |
 | **[trott-conformance](https://github.com/forgesworn/trott-conformance)** | Protocol conformance test suite. Lifecycle fixtures for TROTT task kinds. |
 | **[gopherkind](https://github.com/forgesworn/gopherkind)** | Signed gopherholes served from Nostr relays (kind `31436`), with Gopher, Gemini, HTTP and CLI readers. [gopherkind.com](https://gopherkind.com) |
 | **[gopherkind-protocol-py](https://github.com/forgesworn/gopherkind-protocol-py)** | Independent Python implementation of the Gopherkind kind `31436` grammar, interop-validated against the language-neutral fixture. `Python` |
