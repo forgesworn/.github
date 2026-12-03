@@ -64,7 +64,7 @@ The payment libraries, public Nostr messaging and location sharing do not fit an
 
 ### Games
 
-- **Multiplayer without running a game server:** [fray](https://github.com/forgesworn/fray). LAN-only mode needs no internet. Online play finds hosts through Nostr relays and connects players directly over QUIC. Up to 8 seats by default. Its transport was extracted from two games that use it.
+- **Multiplayer without running a game server:** [fray](https://github.com/forgesworn/fray). LAN-only mode needs no internet; players on the same network see the game through a local broadcast. Online play finds hosts through Nostr relays and connects players directly over QUIC. Up to 8 seats by default. Its transport was extracted from two games that use it.
 - **Invite links between players:** [friend-link-kit](https://github.com/forgesworn/friend-link-kit). Pure Rust with no networking; your app delivers the hello.
 - **Player sign-in, a played-with list and invites:** [signet-play](https://github.com/forgesworn/signet-play). Players use the Signet app.
 - **A shared daily seed for daily challenges:** [blockseed](https://github.com/forgesworn/blockseed).
