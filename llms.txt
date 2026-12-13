@@ -4,6 +4,8 @@
 
 ## Documentation
 
+- [toll-booth agent guide](https://forgesworn.github.io/toll-booth/llms.txt) covers HTTP 402, L402, Cashu, LNURLcash, x402, price discovery and receipts.
+
 - [Organisation profile](https://github.com/forgesworn/.github/blob/main/profile/README.md): Project overviews grouped by what they do.
 - [Machine-readable catalogue](https://github.com/forgesworn/.github/blob/main/forgesworn-repos.json): Repository links, categories and dependencies.
 
