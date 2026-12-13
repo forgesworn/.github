@@ -101,7 +101,7 @@ The payment libraries, public Nostr messaging and location sharing do not fit an
 
 ### Paid APIs and Lightning
 
-- **Charge per request with no accounts or API keys:** [toll-booth](https://github.com/forgesworn/toll-booth) (TypeScript) or [toll-booth-rs](https://github.com/forgesworn/toll-booth-rs) (Rust). Needs a payment backend such as a Lightning node.
+- **Charge per request with no accounts or API keys:** [toll-booth](https://forgesworn.github.io/toll-booth/) (TypeScript) or [toll-booth-rs](https://github.com/forgesworn/toll-booth-rs) (Rust). Needs a payment backend such as a Lightning node.
 - **Be found by paying clients:** [402-announce](https://github.com/forgesworn/402-announce), [toll-booth-announce](https://github.com/forgesworn/toll-booth-announce), [402-indexer](https://github.com/forgesworn/402-indexer), [402-pub](https://github.com/forgesworn/402-pub), [toll-booth-dvm](https://github.com/forgesworn/toll-booth-dvm).
 - **Decode Lightning invoices and check payment proofs without a node or wallet:** [farrier-kit](https://github.com/forgesworn/farrier-kit). **Talk to a user's existing wallet:** [nwc-kit](https://github.com/forgesworn/nwc-kit); run one over LND with [nwc-lnd-bridge](https://github.com/forgesworn/nwc-lnd-bridge).
 - **Bearer notes:** [moneyer](https://github.com/forgesworn/moneyer) (mint), [notecase](https://github.com/forgesworn/notecase) (wallet), [notelocker](https://github.com/forgesworn/notelocker) (hardware lockers).
@@ -161,11 +161,11 @@ The tables below give more detail on many of the repositories. The [machine-read
 
 Make APIs payable, discoverable, and consumable by people and agents. Reach Lightning wallets you do not hold, and mint or carry bearer notes.
 
-Start with **[toll-booth](https://github.com/forgesworn/toll-booth)** to put a Lightning paywall in front of an API. Add announcement and indexing repos for discovery, then **[402-mcp](https://github.com/forgesworn/402-mcp)** when the client is an AI agent.
+Start with the **[toll-booth guide](https://forgesworn.github.io/toll-booth/)** to charge per request with Lightning, Cashu, [LNURLcash](https://forgesworn.github.io/toll-booth/payments/lnurlcash.html) or x402. Add announcement and indexing repos for discovery, then **[402-mcp](https://github.com/forgesworn/402-mcp)** when the client is an AI agent.
 
 | Repository | What it does |
 |:-----------|:-------------|
-| **[toll-booth](https://github.com/forgesworn/toll-booth)** | Any API becomes a Lightning toll booth in one line. L402 middleware for Express, Hono, Deno, Bun, and Workers. |
+| **[toll-booth](https://github.com/forgesworn/toll-booth)** | HTTP 402 middleware for paid APIs and AI agents. Accept Lightning (L402), Cashu, LNURLcash and x402 with Express, Hono, Deno, Bun or Workers. |
 | **[toll-booth-rs](https://github.com/forgesworn/toll-booth-rs)** | L402 payment middleware for Rust. Gates any HTTP API behind Lightning payments. `Rust` |
 | **[402-announce](https://github.com/forgesworn/402-announce)** | Announce HTTP 402 services on Nostr for decentralised discovery using kind `31402` parameterised replaceable events. |
 | **[402-mcp](https://github.com/forgesworn/402-mcp)** | MCP client for AI agents to discover, pay for, and consume L402 and x402 APIs. |

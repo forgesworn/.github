@@ -46,10 +46,13 @@
           "name": "toll-booth",
           "github": "https://github.com/forgesworn/toll-booth",
           "npm": "@forgesworn/toll-booth",
-          "description": "Any API becomes a Lightning toll booth in one line. L402 middleware for Express, Hono, Deno, Bun, and Workers. Payment rails hardened by a full security review in v5.",
+          "description": "HTTP 402 middleware for paid APIs and AI agents. Accept Lightning (L402), Cashu, LNURLcash and x402 with Express, Hono, Deno, Bun or Workers.",
           "tags": [
             "l402",
             "lightning",
+            "cashu",
+            "lnurlcash",
+            "x402",
             "middleware"
           ],
           "dependsOn": [
