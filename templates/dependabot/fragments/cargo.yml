@@ -18,8 +18,10 @@
       # types so majors keep manual review but arrive together and buildable.
       rustcrypto:
         patterns:
+          - "sha1"
           - "sha2"
           - "sha3"
+          - "md-5"
           - "hkdf"
           - "hmac"
           - "digest"

@@ -9,3 +9,14 @@ signet-app
 forgesworn.dev
 nostr-veil
 canary-kit
+
+# Signing-device code: every dependency bump is read before it merges.
+heartwood
+heartwood-esp32
+
+# No CI, so nothing can test a bump before it merges.
+fray-relay-client
+friend-link-kit
+signet-contacts-rs
+signet-nip46-client
+signet-play
