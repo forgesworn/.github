@@ -1966,7 +1966,7 @@
           "name": "qr",
           "github": "https://github.com/forgesworn/qr",
           "npm": "@forgesworn/qr",
-          "description": "Generate and read standard QR codes locally in browsers, workers, Node, Kotlin/JVM and Rust. Includes an allocation-free embedded Rust encoder.",
+          "description": "Generate QR codes and scan them locally. The compact JavaScript reader is 16.5 kB gzipped with zero runtime dependencies. Also available in Kotlin and Rust, with an allocation-free embedded Rust encoder.",
           "tags": [
             "qr",
             "typescript",
