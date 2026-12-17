@@ -655,9 +655,7 @@
             "anti-deepfake"
           ],
           "dependsOn": [
-            "nostr-attestations",
             "nsec-tree",
-            "shamir-words",
             "spoken-token"
           ],
           "usedBy": [
@@ -970,6 +968,7 @@
           ],
           "dependsOn": [],
           "usedBy": [
+            "kinclude",
             "kithmoot"
           ]
         },
@@ -1050,7 +1049,10 @@
             "family",
             "nostr"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "fold-kit",
+            "qr"
+          ],
           "usedBy": []
         },
         {
@@ -1254,7 +1256,9 @@
           "dependsOn": [
             "signet-nip46-client"
           ],
-          "usedBy": [],
+          "usedBy": [
+            "kithmoot"
+          ],
           "relatedTo": [
             "relayswarm",
             "relayswarm-kit"
@@ -1298,7 +1302,9 @@
             "fold-kit",
             "nostr-contact-card",
             "nostr-deaddrop",
+            "nostr-veil",
             "qr",
+            "sapflow",
             "signet-contacts",
             "signet-login",
             "spoken-token"
@@ -1520,7 +1526,8 @@
             "ring-sig"
           ],
           "usedBy": [
-            "bray"
+            "bray",
+            "kithmoot"
           ]
         },
         {
@@ -1536,7 +1543,6 @@
           "dependsOn": [],
           "usedBy": [
             "bray",
-            "canary-kit",
             "kenspeckle",
             "signet"
           ]
@@ -1699,7 +1705,6 @@
           ],
           "usedBy": [
             "bray",
-            "canary-kit",
             "forgesworn-demos",
             "notecase",
             "nsec-tree-cli",
@@ -1913,6 +1918,7 @@
             "crypto"
           ],
           "dependsOn": [
+            "qr",
             "range-proof",
             "ring-sig",
             "shamir-words"
@@ -1978,6 +1984,8 @@
           "usedBy": [
             "402-mcp",
             "bark",
+            "forgesworn-demos",
+            "kinclude",
             "kindependence",
             "kinterest",
             "kintrinsic",
@@ -1998,17 +2006,17 @@
     "contextRef": "v0.4.1",
     "contextCommit": "485a4444ffdf64fafe55e6f2d173b7571cc2cf76",
     "scope": "runtime npm and Cargo dependencies declared in library manifests at each repo's default-branch commit",
-    "capturedAt": "2026-12-03T10:39:53Z",
+    "capturedAt": "2026-12-17T20:00:41Z",
     "snapshots": [
-      "15231f01aabe9f4775fd54d80e3a82dab6dd21ce653866ad2b9c1f087241f1d8",
-      "7c887a4d73ce860323652a13041aa29112a15e958d8ea9b78ace07a7fe25a7c4",
-      "2624d55197f1da60a25f5732268039777f8fe691d818f7141d37ac1d5701b8c9",
-      "8e6c8f97c615e46d5e28a60e6a782647f54f1a62ff81789dcfed14dc1123cdd0",
-      "0380f671f64ac75a2e9804d2ec68be1839a8703f57a567337f587a7fc967ca69",
-      "b4f6ddeebfb10b3c612849fbc13476f30353fef2ead66ccd2401443c64cee502",
-      "91d5922c15981dd2397c3ed51dad6d9ab95970f2e8c56df431186fe69b52f8a8",
-      "04c8512d1432d78370995c5ad0bcf57058378a5e7387b91a034665b22b9dbbcb",
-      "b1113d9091c6ac47c8256a45391ed1a1cb65378d598a6cbb5bbdf118ac581aba"
+      "4a2de7b33cc923d98918535ddb88e9d1243651f2661f58be9da40b0e1d695f35",
+      "f7dfa0e4b5b4cba941d3cf31fdaca5f834fd4b4f5b6e6b95f1d64e0d0269410f",
+      "dc73b98ce3a93909a1ccab8ab3997b2e039df20d3f6ecbc353c497693d65cdf1",
+      "21f9a20026e45d831aa4badfc8c80a4d448045f85fd6e73a3c0bd599928867aa",
+      "a489d5bdff921bf22679c55f37a0ad04bae44167f2aa933a3434bb779471ae5c",
+      "2e9fd2693d275c534b2c34f70d58dccd6860d2917ffa66a775273a13c5c082c4",
+      "b3fac91bdc332591195e01c3a953cf78f064e392372837b57454caa6c8ce3812",
+      "c2471ba39f9c0423d2d7d4f80158e87329e87055c874e613baf84e65dfa5a81e",
+      "65d367974ff9830a44646659d5966ef0121bdb501839dcd85e70d4bf00747ec6"
     ]
   }
 }
