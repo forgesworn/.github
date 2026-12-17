@@ -16,7 +16,7 @@ No network, no money, no account. Each runs locally.
 
 | Job | Library | Runs in | Install |
 |:----|:--------|:--------|:--------|
-| Generate QR codes, and read them from a camera frame or an image | **[qr](https://github.com/forgesworn/qr)** | TypeScript, WASM, Rust, Kotlin | npm `@forgesworn/qr`, crates.io `forgesworn-qr`, Maven `io.github.forgesworn:qr` |
+| Generate QR codes and scan locally. The [compact reader](https://forgesworn.github.io/qr/choosing.html#photograph-comparison) is 16.5 kB gzipped and read 180 of 184 test photos correctly | **[qr](https://github.com/forgesworn/qr)** | TypeScript, WASM, Rust, Kotlin | npm `@forgesworn/qr`, crates.io `forgesworn-qr`, Maven `io.github.forgesworn:qr` |
 | Rotating words two people say aloud to prove who they are, derived from a shared secret | **[spoken-token](https://github.com/forgesworn/spoken-token)** | browser, Node | npm `spoken-token` |
 | The same with a silent duress word. Group sync over Nostr is a separate, optional module | **[canary-kit](https://github.com/forgesworn/canary-kit)** | browser, Node, Deno, Bun, Workers | npm `canary-kit` |
 | Encode and decode geohashes, find neighbours and distances, cover a polygon | **[geohash-kit](https://github.com/forgesworn/geohash-kit)** | browser, Node, Deno, Bun, Workers | npm `geohash-kit` |

@@ -4,6 +4,8 @@
 
 ## Documentation
 
+- [ForgeSworn QR guide](https://forgesworn.github.io/qr/llms.txt) covers local QR generation and scanning. The compact JavaScript reader is 16.5 kB gzipped with zero runtime dependencies. [Compare downloads and exact reads on 184 photos](https://forgesworn.github.io/qr/choosing.md#photograph-comparison).
+
 - [toll-booth agent guide](https://forgesworn.github.io/toll-booth/llms.txt) covers HTTP 402, L402, Cashu, LNURLcash, x402, price discovery and receipts.
 
 - [Organisation profile](https://github.com/forgesworn/.github/blob/main/profile/README.md): Project overviews grouped by what they do.
