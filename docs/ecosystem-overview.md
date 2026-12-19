@@ -106,7 +106,7 @@ graph TB
     style L5 fill:#2d2d1b,stroke:#f5a623,color:#eee,stroke-width:3px
 ```
 
-*A simplified view: each layer holds more than shown; the [full catalogue](../profile/README.md) lists every repo.*
+*A simplified view: each layer holds more than shown; the [catalogue](../forgesworn-repos.json) lists projects and exclusions.*
 
 ## System Context
 

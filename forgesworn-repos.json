@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-10T14:50:42Z",
-  "totalPublicRepos": 116,
-  "catalogedProjectRepos": 106,
+  "generated": "2026-12-19T13:54:08Z",
+  "totalPublicRepos": 121,
+  "catalogedProjectRepos": 110,
   "excludedPublicRepos": [
     {
       "name": ".github",
@@ -17,7 +17,7 @@
     },
     {
       "name": "flock",
-      "reason": "consumer app \u2014 featured as a product callout + use case, not a building block"
+      "reason": "consumer app, currently paused. See flock-kit for the reusable library."
     },
     {
       "name": "den",
@@ -33,6 +33,18 @@
     },
     {
       "name": "nostr-tools",
+      "reason": "upstream fork"
+    },
+    {
+      "name": "moneyer-protocol-lab",
+      "reason": "upstream fork"
+    },
+    {
+      "name": "snort",
+      "reason": "upstream fork"
+    },
+    {
+      "name": "zap.stream",
       "reason": "upstream fork"
     }
   ],
@@ -316,7 +328,7 @@
           "name": "notecase",
           "github": "https://github.com/forgesworn/notecase",
           "npm": "@forgesworn/notecase",
-          "description": "LNURLcash (LUD-25) wallet for Lightning bearer notes: receive, hold, split, merge, send and melt notes whose secret is the money. Built so no crash, timeout or lying mint can lose one; CLI and web surface, NWC-assisted minting and melting.",
+          "description": "LNURLcash (LUD-25) wallet for Lightning bearer notes. Receive, hold, split, merge, send and melt notes from command-line and web clients.",
           "tags": [
             "lightning",
             "lnurlcash",
@@ -655,9 +667,7 @@
             "anti-deepfake"
           ],
           "dependsOn": [
-            "nostr-attestations",
             "nsec-tree",
-            "shamir-words",
             "spoken-token"
           ],
           "usedBy": [
@@ -970,6 +980,7 @@
           ],
           "dependsOn": [],
           "usedBy": [
+            "kinclude",
             "kithmoot"
           ]
         },
@@ -1050,7 +1061,10 @@
             "family",
             "nostr"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "fold-kit",
+            "qr"
+          ],
           "usedBy": []
         },
         {
@@ -1254,7 +1268,10 @@
           "dependsOn": [
             "signet-nip46-client"
           ],
-          "usedBy": [],
+          "usedBy": [
+            "kithmoot",
+            "sapflow-studio"
+          ],
           "relatedTo": [
             "relayswarm",
             "relayswarm-kit"
@@ -1286,7 +1303,7 @@
           "name": "kithmoot",
           "github": "https://github.com/forgesworn/kithmoot",
           "npm": null,
-          "description": "Multi-device conference rooms over Nostr: a town hall nobody owns. A room is a secret held by whoever has the link, and a person rather than a device is the unit that joins, so a phone and a laptop appear as one participant. Mesh WebRTC, Kindred-gated access tiers, and the relays, STUN and TURN the room names itself.",
+          "description": "Multi-device video rooms over Nostr and WebRTC. A phone and a laptop can appear as one participant. The public landing page currently says \u201cComing soon\u201d.",
           "tags": [
             "live",
             "webrtc",
@@ -1298,7 +1315,9 @@
             "fold-kit",
             "nostr-contact-card",
             "nostr-deaddrop",
+            "nostr-veil",
             "qr",
+            "sapflow",
             "signet-contacts",
             "signet-login",
             "spoken-token"
@@ -1317,7 +1336,9 @@
             "android",
             "kotlin"
           ],
-          "dependsOn": [],
+          "dependsOn": [
+            "fleetwing"
+          ],
           "usedBy": [],
           "relatedTo": [
             "forgesworn-link",
@@ -1427,6 +1448,54 @@
           ],
           "dependsOn": [],
           "usedBy": []
+        },
+        {
+          "name": "sapflow-studio",
+          "github": "https://github.com/forgesworn/sapflow-studio",
+          "npm": null,
+          "description": "Rehearse, record and stream live music from a laptop with separate audio recording and local OBS controls.",
+          "tags": [
+            "live",
+            "recording",
+            "streaming",
+            "audio",
+            "obs"
+          ],
+          "dependsOn": [
+            "sapflow"
+          ],
+          "usedBy": []
+        },
+        {
+          "name": "fmp4-kit",
+          "github": "https://github.com/forgesworn/fmp4-kit",
+          "npm": null,
+          "description": "Write fragmented MP4 files from encoded H.264 video with AAC-LC or Opus audio. Dependency-free Rust with no_std support.",
+          "tags": [
+            "rust",
+            "mp4",
+            "h264",
+            "aac",
+            "opus"
+          ],
+          "dependsOn": [],
+          "usedBy": []
+        },
+        {
+          "name": "fleetwing",
+          "github": "https://github.com/forgesworn/fleetwing",
+          "npm": null,
+          "description": "Experimental Rust and WebAssembly implementation of SFrame for real-time audio and video. GitHub mirrors the Forge repository.",
+          "tags": [
+            "rust",
+            "wasm",
+            "sframe",
+            "media"
+          ],
+          "dependsOn": [],
+          "usedBy": [
+            "kithmoot-android"
+          ]
         }
       ]
     },
@@ -1520,7 +1589,8 @@
             "ring-sig"
           ],
           "usedBy": [
-            "bray"
+            "bray",
+            "kithmoot"
           ]
         },
         {
@@ -1536,7 +1606,6 @@
           "dependsOn": [],
           "usedBy": [
             "bray",
-            "canary-kit",
             "kenspeckle",
             "signet"
           ]
@@ -1699,7 +1768,6 @@
           ],
           "usedBy": [
             "bray",
-            "canary-kit",
             "forgesworn-demos",
             "notecase",
             "nsec-tree-cli",
@@ -1749,6 +1817,20 @@
             "bitcoin",
             "randomness",
             "beacon"
+          ],
+          "dependsOn": [],
+          "usedBy": []
+        },
+        {
+          "name": "range-proof-native",
+          "github": "https://github.com/forgesworn/range-proof-native",
+          "npm": "@forgesworn/range-proof-native",
+          "description": "Rust core and Node.js bindings for @forgesworn/range-proof. The browser build is available as @forgesworn/range-proof-wasm.",
+          "tags": [
+            "rust",
+            "wasm",
+            "node",
+            "range-proof"
           ],
           "dependsOn": [],
           "usedBy": []
@@ -1913,6 +1995,7 @@
             "crypto"
           ],
           "dependsOn": [
+            "qr",
             "range-proof",
             "ring-sig",
             "shamir-words"
@@ -1978,6 +2061,8 @@
           "usedBy": [
             "402-mcp",
             "bark",
+            "forgesworn-demos",
+            "kinclude",
             "kindependence",
             "kinterest",
             "kintrinsic",
@@ -1998,17 +2083,18 @@
     "contextRef": "v0.4.1",
     "contextCommit": "485a4444ffdf64fafe55e6f2d173b7571cc2cf76",
     "scope": "runtime npm and Cargo dependencies declared in library manifests at each repo's default-branch commit",
-    "capturedAt": "2026-12-03T10:39:53Z",
+    "capturedAt": "2026-12-19T13:56:43Z",
     "snapshots": [
-      "15231f01aabe9f4775fd54d80e3a82dab6dd21ce653866ad2b9c1f087241f1d8",
-      "7c887a4d73ce860323652a13041aa29112a15e958d8ea9b78ace07a7fe25a7c4",
-      "2624d55197f1da60a25f5732268039777f8fe691d818f7141d37ac1d5701b8c9",
-      "8e6c8f97c615e46d5e28a60e6a782647f54f1a62ff81789dcfed14dc1123cdd0",
-      "0380f671f64ac75a2e9804d2ec68be1839a8703f57a567337f587a7fc967ca69",
-      "b4f6ddeebfb10b3c612849fbc13476f30353fef2ead66ccd2401443c64cee502",
-      "91d5922c15981dd2397c3ed51dad6d9ab95970f2e8c56df431186fe69b52f8a8",
-      "04c8512d1432d78370995c5ad0bcf57058378a5e7387b91a034665b22b9dbbcb",
-      "b1113d9091c6ac47c8256a45391ed1a1cb65378d598a6cbb5bbdf118ac581aba"
+      "215e6836c82af45d18a87fade29a47e5b89176c6858295ff937e08db6d5bb1cf",
+      "b6e342187fe853af9813cb1d46612680d892dbec179008bbe441b65f612cffd7",
+      "cd70828bc394e74f6de054b9b3c71aa734c5daf14be1da3fe99f9cabe8b6aca3",
+      "e6c4b3f4bfc926e1c372b07e3fde9ecf40c98ab6531b510b094aeeba725b6448",
+      "33a1fc4ba4c589621afaf7ce4d70fc72ab00a10b475dfb31dc68e82cf15c7c94",
+      "e6ba6bbd73674870f4b56ee27917d2aa4874daf6913b5970f41c490d2dc313a5",
+      "30ebbc51a2c05af83ab810346185e972674a8abd81a9d4871fd4e94a0a2e45f5",
+      "a4fb86abe967636453fa431cd0232bda92eca9d36074c6f1b4ded08ce57e1a74",
+      "7cc0c7a6a43fb118a251ed0c50f76bce286e858348c0af82d78a0583f08071da",
+      "68eb2cf353a814a4eaad8d663a0c5c2a52e3c7e2e3bf70dcde33e55cdb69f081"
     ]
   }
 }
