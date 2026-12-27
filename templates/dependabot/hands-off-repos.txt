@@ -1,0 +1,14 @@
+# Repos whose Dependabot files the sync leaves alone, one name per line.
+#
+# Each has decided something the template would undo. Carry template changes over
+# by hand, and take a repo off the list once nothing in it is its own.
+
+# Waits seven days after a release before proposing it, and auto-merges only npm
+# development dependencies, with a workflow of its own.
+kintrinsic
+
+# Keeps crypto and protocol packages out of the auto-merged group.
+kenspeckle
+
+# Merges nothing automatically, and has groups of its own.
+spry-turn

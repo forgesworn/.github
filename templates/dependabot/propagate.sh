@@ -33,10 +33,12 @@ read -ra SKIP_REPOS <<< "${DEPENDABOT_SKIP_REPOS:-}"
 
 # Manual-merge list: repos that keep the synced dependabot.yml but merge their
 # Dependabot PRs by hand, so the sync removes the auto-merge workflow there.
-MANUAL_MERGE_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/manual-merge-repos.txt"
-is_manual_merge() {
-  [[ -f "$MANUAL_MERGE_FILE" ]] || return 1
-  grep -v '^[[:space:]]*#' "$MANUAL_MERGE_FILE" | awk 'NF {print $1}' | grep -qxF "$1"
+MANUAL_MERGE_FILE="$TEMPLATE_DIR/manual-merge-repos.txt"
+# Hands-off list: repos whose own Dependabot files the sync leaves alone.
+HANDS_OFF_FILE="$TEMPLATE_DIR/hands-off-repos.txt"
+listed_in() {
+  [[ -f "$1" ]] || return 1
+  grep -v '^[[:space:]]*#' "$1" | awk 'NF {print $1}' | grep -qxF "$2"
 }
 
 # Fetch the live repo list from the org; filter archived + forks.
@@ -91,9 +93,11 @@ in_skiplist() {
   return 1
 }
 
+NOT_SYNCED=""
 for repo in $REPOS; do
   [[ -n "$ONLY_REPO" && "$repo" != "$ONLY_REPO" ]] && continue
   in_skiplist "$repo" && { echo "skip (skiplist): $repo"; continue; }
+  listed_in "$HANDS_OFF_FILE" "$repo" && { echo "skip (hands off): $repo"; continue; }
 
   read -ra ECOSYSTEMS <<< "$(detect_ecosystems "$repo")"
   if [[ ${#ECOSYSTEMS[@]} -eq 0 ]]; then
@@ -101,7 +105,7 @@ for repo in $REPOS; do
     continue
   fi
 
-  MANUAL=0; is_manual_merge "$repo" && MANUAL=1
+  MANUAL=0; listed_in "$MANUAL_MERGE_FILE" "$repo" && MANUAL=1
   echo "=== $repo (${ECOSYSTEMS[*]}) ==="
   if [[ $APPLY -eq 0 ]]; then
     if [[ $MANUAL -eq 1 ]]; then
@@ -131,8 +135,16 @@ for repo in $REPOS; do
   fi
   compose_config .github/dependabot.yml "${ECOSYSTEMS[@]}"
   if [[ -n "$PREV_CONFIG" ]]; then
-    python3 "$TEMPLATE_DIR/merge-local.py" "$PREV_CONFIG" .github/dependabot.yml
+    # It fails when the repo would lose a setting. Better no sync than that.
+    MERGED=1
+    python3 "$TEMPLATE_DIR/merge-local.py" "$PREV_CONFIG" .github/dependabot.yml || MERGED=0
     rm -f "$PREV_CONFIG"
+    if [[ $MERGED -eq 0 ]]; then
+      echo "  NOT SYNCED: $repo"
+      NOT_SYNCED="$NOT_SYNCED $repo"
+      cd - >/dev/null
+      continue
+    fi
   fi
   if [[ $MANUAL -eq 1 ]]; then
     git rm -q --ignore-unmatch .github/workflows/dependabot-auto-merge.yml
@@ -177,6 +189,9 @@ Changes:
 done
 
 echo ""
+if [[ -n "$NOT_SYNCED" ]]; then
+  echo "Not synced, merge the template by hand:$NOT_SYNCED"
+fi
 if [[ $APPLY -eq 0 ]]; then
   echo "Dry-run complete. Re-run with --apply to create branches and PRs."
 fi
