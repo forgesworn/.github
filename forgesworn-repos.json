@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-19T13:54:08Z",
-  "totalPublicRepos": 121,
-  "catalogedProjectRepos": 110,
+  "totalPublicRepos": 122,
+  "catalogedProjectRepos": 111,
   "excludedPublicRepos": [
     {
       "name": ".github",
@@ -21,7 +21,7 @@
     },
     {
       "name": "den",
-      "reason": "consumer app \u2014 the signed Android build of Vitark Den for direct download, not a building block"
+      "reason": "consumer app — the signed Android build of Vitark Den for direct download, not a building block"
     },
     {
       "name": "kindred",
@@ -439,7 +439,7 @@
           "name": "capacitor-mesh-ble",
           "github": "https://github.com/forgesworn/capacitor-mesh-ble",
           "npm": null,
-          "description": "Configurable Bluetooth LE mesh transport for Capacitor apps \u2014 discovery, GATT, chunking, dedup, and multi-hop relay over an encrypted phone-to-phone mesh.",
+          "description": "Configurable Bluetooth LE mesh transport for Capacitor apps — discovery, GATT, chunking, dedup, and multi-hop relay over an encrypted phone-to-phone mesh.",
           "tags": [
             "spatial",
             "ble",
@@ -527,7 +527,7 @@
           "name": "heartwood-ledger",
           "github": "https://github.com/forgesworn/heartwood-ledger",
           "npm": null,
-          "description": "Heartwood signer as a Ledger embedded app. NIP-46, NIP-44, and nsec-tree personas on the secure element \u2014 emulator-proven prototype.",
+          "description": "Heartwood signer as a Ledger embedded app. NIP-46, NIP-44, and nsec-tree personas on the secure element — emulator-proven prototype.",
           "tags": [
             "identity",
             "nostr",
@@ -842,7 +842,7 @@
           "name": "keystore-kit",
           "github": "https://github.com/forgesworn/keystore-kit",
           "npm": null,
-          "description": "Browser key-at-rest \u2014 protect a secret with a PIN, WebAuthn-PRF, or a grace window; pluggable storage and burn. Curve-agnostic, pure Web Crypto, zero runtime deps.",
+          "description": "Browser key-at-rest — protect a secret with a PIN, WebAuthn-PRF, or a grace window; pluggable storage and burn. Curve-agnostic, pure Web Crypto, zero runtime deps.",
           "tags": [
             "identity",
             "access",
@@ -858,7 +858,7 @@
           "name": "kintrinsic",
           "github": "https://github.com/forgesworn/kintrinsic",
           "npm": "@forgesworn/charter",
-          "description": "Libre, self-hosted digital wardship. A guardian grants scoped, revocable screen-time, app, content and comms clauses to a child\u2019s devices, signed with the family\u2019s own keys and enforced on-device: an Android Device Owner ward app, a Linux warden, a guardian app and a Nostr wire contract, with no platform account in the middle.",
+          "description": "Libre, self-hosted digital wardship. A guardian grants scoped, revocable screen-time, app, content and comms clauses to a child’s devices, signed with the family’s own keys and enforced on-device: an Android Device Owner ward app, a Linux warden, a guardian app and a Nostr wire contract, with no platform account in the middle.",
           "tags": [
             "identity",
             "access",
@@ -1216,7 +1216,7 @@
           "name": "forgesworn-link",
           "github": "https://github.com/forgesworn/forgesworn-link",
           "npm": null,
-          "description": "Wide-area transport lane for ForgeSworn storage: two authorised nodes find a route, try a direct QUIC path and fall back to an opaque relay, on standard Rust crates and nobody\u2019s endpoint IDs. Planned as the native lane for Tor-less Wildbloom nodes, which mirror over Tor or HTTPS today.",
+          "description": "Wide-area transport lane for ForgeSworn storage: two authorised nodes find a route, try a direct QUIC path and fall back to an opaque relay, on standard Rust crates and nobody’s endpoint IDs. Planned as the native lane for Tor-less Wildbloom nodes, which mirror over Tor or HTTPS today.",
           "tags": [
             "storage",
             "transport",
@@ -1303,7 +1303,7 @@
           "name": "kithmoot",
           "github": "https://github.com/forgesworn/kithmoot",
           "npm": null,
-          "description": "Multi-device video rooms over Nostr and WebRTC. A phone and a laptop can appear as one participant. The public landing page currently says \u201cComing soon\u201d.",
+          "description": "Multi-device video rooms over Nostr and WebRTC. A phone and a laptop can appear as one participant. The public landing page currently says “Coming soon”.",
           "tags": [
             "live",
             "webrtc",
@@ -1614,7 +1614,7 @@
           "name": "nostr-anon-vote",
           "github": "https://github.com/forgesworn/nostr-anon-vote",
           "npm": "nostr-anon-vote",
-          "description": "Anonymous voting on Nostr with LSAG ring signatures \u2014 double-vote prevention without revealing identity.",
+          "description": "Anonymous voting on Nostr with LSAG ring signatures — double-vote prevention without revealing identity.",
           "tags": [
             "voting",
             "privacy",
@@ -1728,7 +1728,7 @@
           "name": "private-equality",
           "github": "https://github.com/forgesworn/private-equality",
           "npm": "@forgesworn/private-equality",
-          "description": "Socialist Millionaires' Protocol over Ristretto255 \u2014 decide whether two parties hold the same secret, revealing only one bit.",
+          "description": "Socialist Millionaires' Protocol over Ristretto255 — decide whether two parties hold the same secret, revealing only one bit.",
           "tags": [
             "crypto",
             "smp",
@@ -1894,7 +1894,7 @@
           "name": "mesh-kit",
           "github": "https://github.com/forgesworn/mesh-kit",
           "npm": null,
-          "description": "Transport-agnostic encrypted offline-mesh substrate \u2014 a MeshTransport interface, a Noise_XX SecureChannel, reliability and reconciliation, with deterministic in-memory sims.",
+          "description": "Transport-agnostic encrypted offline-mesh substrate — a MeshTransport interface, a Noise_XX SecureChannel, reliability and reconciliation, with deterministic in-memory sims.",
           "tags": [
             "mesh",
             "offline",
@@ -1920,6 +1920,27 @@
             "mesh-kit"
           ],
           "usedBy": []
+        },
+        {
+          "name": "intermesh",
+          "github": "https://github.com/forgesworn/intermesh",
+          "npm": null,
+          "description": "Clean-room MIT Rust bridge linking Meshtastic, MeshCore, NIP-17 Nostr DMs, private Wok relays, and KithMoot rooms from one static binary.",
+          "tags": [
+            "lora",
+            "mesh",
+            "nostr",
+            "rust",
+            "bridge"
+          ],
+          "dependsOn": [],
+          "usedBy": [],
+          "relatedTo": [
+            "nsec-tree",
+            "kithmoot",
+            "wok",
+            "mesh-kit"
+          ]
         },
         {
           "name": "gopherkind",
