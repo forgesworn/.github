@@ -21,7 +21,7 @@
     },
     {
       "name": "den",
-      "reason": "consumer app — the signed Android build of Vitark Den for direct download, not a building block"
+      "reason": "consumer app \u2014 the signed Android build of Vitark Den for direct download, not a building block"
     },
     {
       "name": "kindred",
@@ -439,7 +439,7 @@
           "name": "capacitor-mesh-ble",
           "github": "https://github.com/forgesworn/capacitor-mesh-ble",
           "npm": null,
-          "description": "Configurable Bluetooth LE mesh transport for Capacitor apps — discovery, GATT, chunking, dedup, and multi-hop relay over an encrypted phone-to-phone mesh.",
+          "description": "Configurable Bluetooth LE mesh transport for Capacitor apps \u2014 discovery, GATT, chunking, dedup, and multi-hop relay over an encrypted phone-to-phone mesh.",
           "tags": [
             "spatial",
             "ble",
@@ -527,7 +527,7 @@
           "name": "heartwood-ledger",
           "github": "https://github.com/forgesworn/heartwood-ledger",
           "npm": null,
-          "description": "Heartwood signer as a Ledger embedded app. NIP-46, NIP-44, and nsec-tree personas on the secure element — emulator-proven prototype.",
+          "description": "Heartwood signer as a Ledger embedded app. NIP-46, NIP-44, and nsec-tree personas on the secure element \u2014 emulator-proven prototype.",
           "tags": [
             "identity",
             "nostr",
@@ -842,7 +842,7 @@
           "name": "keystore-kit",
           "github": "https://github.com/forgesworn/keystore-kit",
           "npm": null,
-          "description": "Browser key-at-rest — protect a secret with a PIN, WebAuthn-PRF, or a grace window; pluggable storage and burn. Curve-agnostic, pure Web Crypto, zero runtime deps.",
+          "description": "Browser key-at-rest \u2014 protect a secret with a PIN, WebAuthn-PRF, or a grace window; pluggable storage and burn. Curve-agnostic, pure Web Crypto, zero runtime deps.",
           "tags": [
             "identity",
             "access",
@@ -858,7 +858,7 @@
           "name": "kintrinsic",
           "github": "https://github.com/forgesworn/kintrinsic",
           "npm": "@forgesworn/charter",
-          "description": "Libre, self-hosted digital wardship. A guardian grants scoped, revocable screen-time, app, content and comms clauses to a child’s devices, signed with the family’s own keys and enforced on-device: an Android Device Owner ward app, a Linux warden, a guardian app and a Nostr wire contract, with no platform account in the middle.",
+          "description": "Libre, self-hosted digital wardship. A guardian grants scoped, revocable screen-time, app, content and comms clauses to a child\u2019s devices, signed with the family\u2019s own keys and enforced on-device: an Android Device Owner ward app, a Linux warden, a guardian app and a Nostr wire contract, with no platform account in the middle.",
           "tags": [
             "identity",
             "access",
@@ -1216,7 +1216,7 @@
           "name": "forgesworn-link",
           "github": "https://github.com/forgesworn/forgesworn-link",
           "npm": null,
-          "description": "Wide-area transport lane for ForgeSworn storage: two authorised nodes find a route, try a direct QUIC path and fall back to an opaque relay, on standard Rust crates and nobody’s endpoint IDs. Planned as the native lane for Tor-less Wildbloom nodes, which mirror over Tor or HTTPS today.",
+          "description": "Wide-area transport lane for ForgeSworn storage: two authorised nodes find a route, try a direct QUIC path and fall back to an opaque relay, on standard Rust crates and nobody\u2019s endpoint IDs. Planned as the native lane for Tor-less Wildbloom nodes, which mirror over Tor or HTTPS today.",
           "tags": [
             "storage",
             "transport",
@@ -1303,7 +1303,7 @@
           "name": "kithmoot",
           "github": "https://github.com/forgesworn/kithmoot",
           "npm": null,
-          "description": "Multi-device video rooms over Nostr and WebRTC. A phone and a laptop can appear as one participant. The public landing page currently says “Coming soon”.",
+          "description": "Multi-device video rooms over Nostr and WebRTC. A phone and a laptop can appear as one participant. The public landing page currently says \u201cComing soon\u201d.",
           "tags": [
             "live",
             "webrtc",
@@ -1462,6 +1462,7 @@
             "obs"
           ],
           "dependsOn": [
+            "fmp4-kit",
             "sapflow"
           ],
           "usedBy": []
@@ -1479,7 +1480,9 @@
             "opus"
           ],
           "dependsOn": [],
-          "usedBy": []
+          "usedBy": [
+            "sapflow-studio"
+          ]
         },
         {
           "name": "fleetwing",
@@ -1614,7 +1617,7 @@
           "name": "nostr-anon-vote",
           "github": "https://github.com/forgesworn/nostr-anon-vote",
           "npm": "nostr-anon-vote",
-          "description": "Anonymous voting on Nostr with LSAG ring signatures — double-vote prevention without revealing identity.",
+          "description": "Anonymous voting on Nostr with LSAG ring signatures \u2014 double-vote prevention without revealing identity.",
           "tags": [
             "voting",
             "privacy",
@@ -1728,7 +1731,7 @@
           "name": "private-equality",
           "github": "https://github.com/forgesworn/private-equality",
           "npm": "@forgesworn/private-equality",
-          "description": "Socialist Millionaires' Protocol over Ristretto255 — decide whether two parties hold the same secret, revealing only one bit.",
+          "description": "Socialist Millionaires' Protocol over Ristretto255 \u2014 decide whether two parties hold the same secret, revealing only one bit.",
           "tags": [
             "crypto",
             "smp",
@@ -1894,7 +1897,7 @@
           "name": "mesh-kit",
           "github": "https://github.com/forgesworn/mesh-kit",
           "npm": null,
-          "description": "Transport-agnostic encrypted offline-mesh substrate — a MeshTransport interface, a Noise_XX SecureChannel, reliability and reconciliation, with deterministic in-memory sims.",
+          "description": "Transport-agnostic encrypted offline-mesh substrate \u2014 a MeshTransport interface, a Noise_XX SecureChannel, reliability and reconciliation, with deterministic in-memory sims.",
           "tags": [
             "mesh",
             "offline",
@@ -1936,10 +1939,10 @@
           "dependsOn": [],
           "usedBy": [],
           "relatedTo": [
-            "nsec-tree",
             "kithmoot",
-            "wok",
-            "mesh-kit"
+            "mesh-kit",
+            "nsec-tree",
+            "wok"
           ]
         },
         {
@@ -2104,18 +2107,18 @@
     "contextRef": "v0.4.1",
     "contextCommit": "485a4444ffdf64fafe55e6f2d173b7571cc2cf76",
     "scope": "runtime npm and Cargo dependencies declared in library manifests at each repo's default-branch commit",
-    "capturedAt": "2026-12-19T13:56:43Z",
+    "capturedAt": "2026-12-29T17:05:24Z",
     "snapshots": [
-      "215e6836c82af45d18a87fade29a47e5b89176c6858295ff937e08db6d5bb1cf",
-      "b6e342187fe853af9813cb1d46612680d892dbec179008bbe441b65f612cffd7",
-      "cd70828bc394e74f6de054b9b3c71aa734c5daf14be1da3fe99f9cabe8b6aca3",
-      "e6c4b3f4bfc926e1c372b07e3fde9ecf40c98ab6531b510b094aeeba725b6448",
-      "33a1fc4ba4c589621afaf7ce4d70fc72ab00a10b475dfb31dc68e82cf15c7c94",
-      "e6ba6bbd73674870f4b56ee27917d2aa4874daf6913b5970f41c490d2dc313a5",
-      "30ebbc51a2c05af83ab810346185e972674a8abd81a9d4871fd4e94a0a2e45f5",
-      "a4fb86abe967636453fa431cd0232bda92eca9d36074c6f1b4ded08ce57e1a74",
-      "7cc0c7a6a43fb118a251ed0c50f76bce286e858348c0af82d78a0583f08071da",
-      "68eb2cf353a814a4eaad8d663a0c5c2a52e3c7e2e3bf70dcde33e55cdb69f081"
+      "5b6d7a93db7299ac5dcb071493704550990fd548999cc4778ea28049a487c959",
+      "bf8deda7e9380b5010362ebfaaec96e83a659c7d4ce46441f47e47cb2299cf70",
+      "0992dd555218da51c4d1c2d86425c953d8ccc1aa8bd91b03f6c0cc5d0fe96152",
+      "a6bb345eef5c707ef55782119b2fcb41fc8fa3d3255780e11b44db80886d0f15",
+      "ed76279a822e4bb3c473844767bd4631ddc1e510d997a27fc1d76b0e78d790a5",
+      "f1589c19fb3b906f5cf22e7fa1bc04db2c6bd629e1f6c213547babef7feb6dfd",
+      "05e53a5a4b1417dde5c1d2edaf06e6567430ead30a0d7d30e10705bc037a627f",
+      "8883fab781710f79d800be56b92ff0fe6e38122d1badce5627dd2fa55822055d",
+      "34a54f1851c2c8ea48ec25f3bea50a80758c123ce5b3f3c7452c5564325988a7",
+      "e458546f40204ef088cc8fa15fba379166c6b8abcb4eee156cba29d3c1e6146c"
     ]
   }
 }
